@@ -63,16 +63,29 @@ import { site } from '../data/site';
   <section class="section" id="payment">
     <div class="wrap wrap-narrow prose">
       <h2>Payment</h2>
-      <p>Payment is by {site.payment.method.toLowerCase()}. The account details are:</p>
-      <dl class="detail-list">
-        <dt>Bank</dt>
-        <dd>{site.payment.bankName}</dd>
-        <dt>Account title</dt>
-        <dd>{site.payment.accountTitle}</dd>
-        <dt>IBAN</dt>
-        <dd class="mono">{site.payment.iban}</dd>
-      </dl>
-      <p class="pending">{site.payment.note}</p>
+      <p>Payment is by {site.payment.method.toLowerCase()}, to the account for your region.</p>
+      {
+        site.payment.accounts.map((account) => (
+          <>
+            <h3>{account.region}</h3>
+            <dl class="detail-list">
+              {
+                account.details.map((d) => (
+                  <>
+                    <dt>{d.label}</dt>
+                    <dd class={d.mono ? 'mono' : undefined}>{d.value}</dd>
+                  </>
+                ))
+              }
+            </dl>
+          </>
+        ))
+      }
+      <p class="pending">
+        Bank details for {site.payment.pendingRegions.join(' and ')} will be announced.
+        Contact us if you need them before then.
+      </p>
+      <p>{site.payment.note}</p>
 
       <h2 id="delivery">Sending your books</h2>
       <p>

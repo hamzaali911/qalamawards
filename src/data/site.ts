@@ -129,13 +129,32 @@ export const site = {
     },
   ] satisfies Office[],
 
+  /** Bank accounts that receive the entry fee, by region. Regions listed in `pendingRegions` have no account yet. */
   payment: {
     method: 'Bank transfer',
-    bankName: 'United Bank Ameen',
-    accountTitle: 'The Book Enterprises',
-    iban: 'PK48UNIL0109000386855713',
-    /** Shown beside the bank details. */
-    note: 'Bank details for the United Kingdom and the United States will be announced. Contact us if you need them before then.',
+    note: 'Quote your submission reference with the payment.',
+    accounts: [
+      {
+        region: 'Pakistan',
+        details: [
+          { label: 'Bank', value: 'United Bank Ameen' },
+          { label: 'Account title', value: 'The Book Enterprises' },
+          { label: 'IBAN', value: 'PK48UNIL0109000386855713', mono: true },
+        ],
+      },
+      {
+        region: 'United Kingdom',
+        details: [
+          { label: 'Account number', value: '28709628', mono: true },
+          { label: 'Sort code', value: '04-06-05', mono: true },
+          {
+            label: 'Bank address',
+            value: '4th Floor, The Featherstone Building, 66 City Road, London EC1Y 2AL',
+          },
+        ],
+      },
+    ] as { region: string; details: { label: string; value: string; mono?: boolean }[] }[],
+    pendingRegions: ['United States'],
   },
 
   /** Listed as supplied. Publish only with each organisation's agreement. */
