@@ -2,13 +2,15 @@
 import Base from '../layouts/Base.astro';
 import CategoryCard from '../components/CategoryCard.astro';
 import { site } from '../data/site';
+
+const groupNames = site.categoryGroups.map((group) => group.title).join(', ');
 ---
 
-<Base title="Categories" description={`The ${site.categories.length} categories of ${site.edition}: ${site.categories.map((c) => c.name).join(', ')}.`}>
+<Base title="Categories" description={`The ${site.categories.length} categories of ${site.edition}, in ${site.categoryGroups.length} groups: ${groupNames}.`}>
   <section class="page-head">
     <div class="wrap">
-      <p class="kicker">Categories</p>
-      <h1>Six categories</h1>
+      <p class="kicker" style="color: var(--gold);">Categories</p>
+      <h1>{site.categories.length} categories</h1>
       <p>
         A book may be entered in more than one category. The {site.feeDisplay} fee is charged
         separately for each.
@@ -16,11 +18,41 @@ import { site } from '../data/site';
     </div>
   </section>
 
+  <nav class="cat-jump" aria-label="Category groups">
+    <div class="wrap">
+      <ul>
+        {
+          site.categoryGroups.map((group) => (
+            <li>
+              <a href={`#${group.slug}`}>
+                {group.title} <span>{group.categories.length}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+
   <section class="section">
     <div class="wrap">
-      <ul class="cat-grid">
-        {site.categories.map((category) => <CategoryCard category={category} headingLevel="h2" />)}
-      </ul>
+      {
+        site.categoryGroups.map((group) => (
+          <div class="cat-group" id={group.slug}>
+            <div class="cat-group-head">
+              <h2>{group.title}</h2>
+              <p>{group.blurb}</p>
+            </div>
+            <ul class="cat-grid">
+              {group.categories.map((category) => <CategoryCard category={category} headingLevel="h3" />)}
+            </ul>
+          </div>
+        ))
+      }
+      <p class="note center" style="margin-top: 2.5rem;">
+        Not sure where your book belongs? <a href="/contact/">Ask the awards office</a> before you
+        enter.
+      </p>
     </div>
   </section>
 

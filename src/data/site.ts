@@ -1,14 +1,12 @@
 import sealGoldUrl from '../../brand/logo/qalam-awards-seal-gold.svg?url';
 import sealNavyUrl from '../../brand/logo/qalam-awards-seal-navy.svg?url';
 import sealOneColourUrl from '../../brand/logo/qalam-awards-seal-one-colour.svg?url';
+import { categories, categoryGroups } from './categories';
 
-export interface Category {
-  slug: string;
-  numeral: string;
-  name: string;
-  /** Short definitional blurb. Draft copy: review before launch. */
-  description: string;
-}
+export type { Category, CategoryGroup } from './categories';
+
+const groupTitles = categoryGroups.map((group) => group.title);
+const groupList = `${groupTitles.slice(0, -1).join(', ')}, and ${groupTitles[groupTitles.length - 1]}`;
 
 export interface Office {
   region: string;
@@ -49,7 +47,7 @@ export const site = {
   tagline: 'For books worth the ink',
   url: 'https://qalamawards.org',
   description:
-    'Qalam Award 2026 is open to independent publishers, self-published authors, small presses, and university presses worldwide. Six categories. Submissions close 25 December 2026.',
+    `Qalam Award 2026 is open to independent publishers, self-published authors, small presses, and university presses worldwide. ${categories.length} categories. Submissions close 25 December 2026.`,
   intro:
     'Open to independent publishers, self-published authors, small presses, and university presses worldwide, the award celebrates the creativity, diversity, and quality shaping today’s publishing landscape.',
 
@@ -84,45 +82,9 @@ export const site = {
     oneColour: sealOneColourUrl,
   },
 
-  categories: [
-    {
-      slug: 'non-fiction',
-      numeral: 'I',
-      name: 'Non-Fiction',
-      description:
-        'Narrative and general non-fiction, including memoir, biography, history, essays, science, and ideas.',
-    },
-    {
-      slug: 'fiction',
-      numeral: 'II',
-      name: 'Fiction',
-      description: 'Novels, novellas, and short story collections in any genre.',
-    },
-    {
-      slug: 'poetry',
-      numeral: 'III',
-      name: 'Poetry',
-      description: 'Collections of poetry by a single poet, in any form or tradition.',
-    },
-    {
-      slug: 'translated-literature',
-      numeral: 'IV',
-      name: 'Translated Literature',
-      description: 'Translated works of fiction, non-fiction, or poetry.',
-    },
-    {
-      slug: 'kids-story-book',
-      numeral: 'V',
-      name: 'Kids Story Book',
-      description: 'Picture books and story books written for children.',
-    },
-    {
-      slug: 'kids-pop-up-books',
-      numeral: 'VI',
-      name: 'Kids Pop-Up Books',
-      description: 'Pop-up, movable, and paper-engineered books for children.',
-    },
-  ] satisfies Category[],
+  /** Defined in ./categories.ts. */
+  categories,
+  categoryGroups,
 
   /** Eligibility rules, as supplied by the organiser. */
   eligibility: [
@@ -305,8 +267,12 @@ export const site = {
           a: 'Yes. Translated works of fiction, non-fiction, or poetry can be entered in the Translated Literature category.',
         },
         {
+          q: 'Can I enter a book that is not in English?',
+          a: 'Yes. There are categories for Urdu Literature and for Regional Language Books, alongside Translated Literature.',
+        },
+        {
           q: 'Are children’s books eligible?',
-          a: 'Yes. There are two categories for children’s books: Kids Story Book and Kids Pop-Up Books.',
+          a: 'Yes. There is a group of categories for children’s and young adult books, including Kids Story Book, Kids Pop-Up Books, Picture Book, Middle Grade, and Young Adult.',
         },
       ],
     },
@@ -316,7 +282,7 @@ export const site = {
       items: [
         {
           q: 'What are the categories?',
-          a: 'There are six: Non-Fiction, Fiction, Poetry, Translated Literature, Kids Story Book, and Kids Pop-Up Books.',
+          a: `There are ${categories.length} categories in ${categoryGroups.length} groups: ${groupList}. The full list is on the categories page.`,
         },
         {
           q: 'Can I enter one book in more than one category?',

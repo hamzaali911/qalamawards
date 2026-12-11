@@ -1690,3 +1690,137 @@ a.cat-card:hover {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ---------- category groups (home) ---------- */
+
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.group-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid var(--rule-light);
+  border-top: 2px solid var(--gold);
+  background: var(--white);
+  color: var(--navy);
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.group-card:hover {
+  color: var(--navy);
+  border-color: var(--gold);
+  box-shadow: 0 0.5rem 1.5rem rgba(20, 35, 63, 0.08);
+}
+
+.group-count {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+.group-card h3 {
+  font-size: 1.75rem;
+  margin-top: 0.5rem;
+}
+
+.group-card p {
+  margin-top: 0.75rem;
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 52rem) {
+  .group-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 34rem) {
+  .group-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- categories page ---------- */
+
+.cat-jump {
+  background: var(--parchment);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.cat-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  padding-block: 1rem;
+}
+
+.cat-jump a {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.cat-jump a span {
+  color: var(--gold-ink);
+  margin-left: 0.15rem;
+}
+
+.cat-group + .cat-group {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.cat-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cat-group-head h2 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.cat-group-head p {
+  color: var(--slate);
+}
+
+.cat-grid .cat-card h3 {
+  font-size: 1.5rem;
+}
+
+.cat-numeral {
+  font-size: 1.125rem;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- grouped category options (form) ---------- */
+
+.cat-option-group + .cat-option-group {
+  margin-top: 1.75rem;
+}
+
+.cat-option-group h3 {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  margin-bottom: 0.6rem;
+}
+
+.cat-option-group:last-of-type {
+  margin-bottom: 1rem;
+}

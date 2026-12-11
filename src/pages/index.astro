@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import CategoryCard from '../components/CategoryCard.astro';
 import Deadline from '../components/Deadline.astro';
 import Faq from '../components/Faq.astro';
 import FitCards from '../components/FitCards.astro';
@@ -90,17 +89,28 @@ import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
     <div class="wrap">
       <div class="section-head center">
         <p class="kicker">Categories</p>
-        <h2>Six categories, one standard</h2>
+        <h2>{site.categories.length} categories, one standard</h2>
         <p>
-          A book may be entered in more than one category. The {site.feeDisplay} fee is charged
+          From literary fiction to pop-up books, there is a place for almost every kind of book. A
+          book may be entered in more than one category; the {site.feeDisplay} fee is charged
           separately for each.
         </p>
       </div>
-      <ul class="cat-grid">
-        {site.categories.map((category) => <CategoryCard category={category} />)}
+      <ul class="group-grid">
+        {
+          site.categoryGroups.map((group) => (
+            <li>
+              <a class="group-card" href={`/categories/#${group.slug}`}>
+                <span class="group-count">{group.categories.length} categories</span>
+                <h3>{group.title}</h3>
+                <p>{group.categories.slice(0, 5).map((category) => category.name).join(' · ')}{group.categories.length > 5 ? ' · and more' : ''}</p>
+              </a>
+            </li>
+          ))
+        }
       </ul>
       <div class="hero-actions">
-        <a class="btn btn-outline-navy" href="/categories/">All categories</a>
+        <a class="btn btn-outline-navy" href="/categories/">See all {site.categories.length} categories</a>
       </div>
     </div>
   </section>
