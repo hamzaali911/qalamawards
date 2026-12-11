@@ -1,0 +1,30 @@
+---
+import { site } from '../data/site';
+/**
+ * Renders the days remaining until the submission deadline.
+ * Server-rendered text is date-free so a stale build never shows a wrong count;
+ * the count is filled in on the client.
+ */
+---
+
+<span class="days-left" data-deadline={site.deadline}></span>
+
+<script>
+  const nodes = document.querySelectorAll<HTMLElement>('.days-left[data-deadline]');
+  const dayMs = 24 * 60 * 60 * 1000;
+  nodes.forEach((el) => {
+    const iso = el.dataset.deadline;
+    if (!iso) return;
+    // End of the deadline day, anywhere on Earth is not knowable; use UTC end of day.
+    const end = Date.parse(`${iso}T23:59:59Z`);
+    const diff = end - Date.now();
+    if (Number.isNaN(end)) return;
+    if (diff < 0) {
+      el.textContent = 'Submissions have closed';
+      return;
+    }
+    const days = Math.floor(diff / dayMs);
+    el.textContent =
+      days === 0 ? 'Closes today' : days === 1 ? '1 day left' : `${days} days left`;
+  });
+</script>

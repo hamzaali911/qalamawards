@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Categories" description={`The ${site.categories.length} categories of ${site.edition}. Entry fee ${site.feeDisplay} per category.`}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker" style="color: var(--gold);">Categories</p>
+      <h1>The six categories</h1>
+      <p>
+        A book may be entered in more than one category. The {site.feeDisplay} fee is charged
+        separately for each.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="cat-grid">
+        {site.categories.map((category) => <CategoryCard category={category} headingLevel="h2" />)}
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-navy" href="/submit/">Submit your book</a>
+        <a class="btn btn-outline-navy" href="/guidelines/">Read the guidelines</a>
+      </div>
+    </div>
+  </section>
+</Base>

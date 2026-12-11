@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Contact" description={`Contact the ${site.name} office by email or WhatsApp, and find the regional offices that receive books.`}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker" style="color: var(--gold);">Contact</p>
+      <h1>Contact the awards office</h1>
+      <p>Questions about eligibility, categories, payment, or delivery are welcome.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card-grid">
+        <div class="card">
+          <p class="kicker">General enquiries</p>
+          <h3>Email</h3>
+          <p class="card-line"><a href={`mailto:${site.emails.general}`}>{site.emails.general}</a></p>
+        </div>
+        <div class="card">
+          <p class="kicker">Submission enquiries</p>
+          <h3>Email</h3>
+          <p class="card-line"><a href={`mailto:${site.emails.submissions}`}>{site.emails.submissions}</a></p>
+        </div>
+        <div class="card">
+          <p class="kicker">Message us</p>
+          <h3>WhatsApp</h3>
+          <p class="card-line"><a href={site.whatsapp.link} rel="noopener">{site.whatsapp.display}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker">Regional offices</p>
+        <h2>Where books are received</h2>
+      </div>
+      <div class="card-grid">
+        {
+          site.offices.map((office) => (
+            <div class="card">
+              <p class="kicker">{office.region}</p>
+              {office.contact ? <h3>{office.contact}</h3> : <h3 class="pending">To be announced</h3>}
+              {office.phone && <p class="card-line">{office.phone}</p>}
+              {
+                office.address && (
+                  <address>
+                    {office.address.map((line, index) => (
+                      <>
+                        {index > 0 && <br />}
+                        {line}
+                      </>
+                    ))}
+                  </address>
+                )
+              }
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,394 @@
+---
+import Base from '../layouts/Base.astro';
+import Deadline from '../components/Deadline.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Submit your book" description={`Enter ${site.edition}. ${site.feeDisplay} per category; submissions close ${site.deadlineDisplay}.`}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker" style="color: var(--gold);">Submission</p>
+      <h1>Submit your book</h1>
+      <p>
+        Complete the form for each book. Submissions close {site.deadlineDisplay}. <Deadline />
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="entry-layout">
+        <div>
+          <form
+            class="entry-form"
+            id="entry-form"
+            data-fee={site.fee}
+            data-year={site.year}
+            data-edition={site.edition}
+            data-email={site.emails.submissions}
+            data-endpoint={site.formEndpoint}
+            data-offices={JSON.stringify(site.offices)}
+          >
+            <fieldset>
+              <legend>Categories</legend>
+              <p class="fieldset-note">
+                Select every category the book is entered in. Each is charged at {site.feeDisplay}.
+              </p>
+              <div class="cat-options">
+                {
+                  site.categories.map((category) => (
+                    <label class="cat-option">
+                      <input type="checkbox" name="categories" value={category.name} />
+                      <span>{category.name}</span>
+                    </label>
+                  ))
+                }
+              </div>
+              <p class="field-error" id="categories-error" role="alert" hidden>
+                Select at least one category.
+              </p>
+            </fieldset>
+
+            <fieldset>
+              <legend>The book</legend>
+              <div class="field">
+                <label for="f-title">Book title</label>
+                <input type="text" id="f-title" name="title" required maxlength="200" autocomplete="off" />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-author">Author</label>
+                  <input type="text" id="f-author" name="author" required maxlength="200" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="f-isbn">ISBN</label>
+                  <input type="text" id="f-isbn" name="isbn" required maxlength="20" inputmode="text" autocomplete="off" pattern="[0-9Xx \-]{10,20}" title="ISBN-10 or ISBN-13" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-publisher">Publisher or imprint <span class="hint" style="text-transform: none; letter-spacing: 0;">(optional)</span></label>
+                <input type="text" id="f-publisher" name="publisher" maxlength="200" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="f-description">Brief description of the book</label>
+                <textarea id="f-description" name="description" required maxlength="800" aria-describedby="f-description-count"></textarea>
+                <span class="count" id="f-description-count" data-for="f-description">0 / 800</span>
+              </div>
+              <div class="field">
+                <label for="f-statement">Why it should be considered for the award</label>
+                <textarea id="f-statement" name="statement" required maxlength="800" aria-describedby="f-statement-count"></textarea>
+                <span class="count" id="f-statement-count" data-for="f-statement">0 / 800</span>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Your details</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-name">Your name</label>
+                  <input type="text" id="f-name" name="name" required maxlength="200" autocomplete="name" />
+                </div>
+                <div class="field">
+                  <label for="f-email">Email</label>
+                  <input type="email" id="f-email" name="email" required maxlength="200" autocomplete="email" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-role">I am the</label>
+                  <select id="f-role" name="role" required>
+                    <option value="">Select…</option>
+                    <option>Author</option>
+                    <option>Publisher</option>
+                    <option>Agent or other representative</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-country">Country</label>
+                  <select id="f-country" name="country" required>
+                    <option value="">Select…</option>
+                    <option>Pakistan</option>
+                    <option>United Kingdom</option>
+                    <option>United States</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="hero-actions" style="justify-content: flex-start; margin-top: 0;">
+              <button type="submit" class="btn btn-navy">Prepare my entry</button>
+            </div>
+            <p class="hint" style="margin-top: 1rem; color: var(--slate); font-size: 0.875rem;">
+              {
+                site.formEndpoint
+                  ? 'Your entry is sent to the awards office when you press the button.'
+                  : 'This form does not store your details on this website. It prepares an email that you send yourself.'
+              }
+            </p>
+          </form>
+
+          <div class="confirm" id="confirm" tabindex="-1" hidden>
+            <p class="kicker">Entry ready</p>
+            <h2>Your entry is ready to send</h2>
+            <div class="confirm-ref" id="confirm-ref"></div>
+            <p style="margin-top: 1rem; color: var(--slate);" id="confirm-status"></p>
+            <pre id="confirm-summary"></pre>
+            <div class="confirm-actions" id="confirm-send">
+              <a class="btn btn-gold btn-sm" id="confirm-mailto" href="#">Open in email app</a>
+              <button type="button" class="btn btn-outline-navy btn-sm" id="confirm-copy">Copy entry details</button>
+            </div>
+
+            <ol class="confirm-steps">
+              <li>
+                <h3>Send the entry</h3>
+                <p id="confirm-send-text">
+                  Email the details above to <a href={`mailto:${site.emails.submissions}`}>{site.emails.submissions}</a>.
+                </p>
+              </li>
+              <li>
+                <h3>Pay the entry fee</h3>
+                <p>Transfer <strong id="confirm-fee"></strong> and quote your reference with the payment.</p>
+                <dl class="detail-list">
+                  <dt>Bank</dt>
+                  <dd>{site.payment.bankName}</dd>
+                  <dt>Account title</dt>
+                  <dd>{site.payment.accountTitle}</dd>
+                  <dt>IBAN</dt>
+                  <dd class="mono">{site.payment.iban}</dd>
+                </dl>
+                <p class="pending">{site.payment.note}</p>
+              </li>
+              <li>
+                <h3>Deliver your books</h3>
+                <p id="confirm-delivery"></p>
+                <address id="confirm-address" style="margin-top: 0.75rem; font-style: normal; color: var(--slate);"></address>
+              </li>
+            </ol>
+            <div class="confirm-actions">
+              <button type="button" class="btn btn-outline-navy btn-sm" id="confirm-again">Enter another book</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="fee-summary" aria-label="Fee summary">
+          <h2>Entry fee</h2>
+          <div class="fee-total" id="fee-total" aria-live="polite">{site.feeDisplay.replace(/\d+/, '0')}</div>
+          <p class="fee-calc" id="fee-calc">No categories selected</p>
+          <hr />
+          <p class="small">{site.feeDisplay} per category, charged separately for each category entered.</p>
+          <p class="small">Submissions close {site.deadlineDisplay}.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('entry-form') as HTMLFormElement | null;
+
+  if (form) {
+    const fee = Number(form.dataset.fee);
+    const year = form.dataset.year ?? '';
+    const edition = form.dataset.edition ?? '';
+    const submissionsEmail = form.dataset.email ?? '';
+    const endpoint = form.dataset.endpoint ?? '';
+    const currency = '$';
+
+    const total = document.getElementById('fee-total')!;
+    const calc = document.getElementById('fee-calc')!;
+    const catError = document.getElementById('categories-error')!;
+    const confirmPanel = document.getElementById('confirm')!;
+    const confirmRef = document.getElementById('confirm-ref')!;
+    const confirmStatus = document.getElementById('confirm-status')!;
+    const confirmSummary = document.getElementById('confirm-summary')!;
+    const confirmMailto = document.getElementById('confirm-mailto') as HTMLAnchorElement;
+    const confirmCopy = document.getElementById('confirm-copy') as HTMLButtonElement;
+    const confirmAgain = document.getElementById('confirm-again') as HTMLButtonElement;
+    const confirmFee = document.getElementById('confirm-fee')!;
+    const confirmSendText = document.getElementById('confirm-send-text')!;
+    const confirmDelivery = document.getElementById('confirm-delivery')!;
+    const confirmAddress = document.getElementById('confirm-address')!;
+
+    const selectedCategories = () =>
+      Array.from(form.querySelectorAll<HTMLInputElement>('input[name="categories"]:checked')).map(
+        (input) => input.value,
+      );
+
+    const updateFee = () => {
+      const count = selectedCategories().length;
+      total.textContent = `${currency}${count * fee}`;
+      calc.textContent =
+        count === 0
+          ? 'No categories selected'
+          : `${count} ${count === 1 ? 'category' : 'categories'} × ${currency}${fee}`;
+      if (count > 0) catError.hidden = true;
+    };
+
+    const updateCounters = () => {
+      form.querySelectorAll<HTMLElement>('.count[data-for]').forEach((counter) => {
+        const field = document.getElementById(counter.dataset.for ?? '') as HTMLTextAreaElement | null;
+        if (field) counter.textContent = `${field.value.length} / ${field.maxLength}`;
+      });
+    };
+
+    const makeReference = () => {
+      const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const bytes = crypto.getRandomValues(new Uint8Array(6));
+      const code = Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
+      return `QA${year.slice(-2)}-${code}`;
+    };
+
+    const value = (name: string) => {
+      const field = form.elements.namedItem(name) as HTMLInputElement | null;
+      return field ? field.value.trim() : '';
+    };
+
+    const buildSummary = (reference: string, categories: string[]) => {
+      const lines = [
+        `${edition.toUpperCase()} — BOOK SUBMISSION`,
+        `Reference: ${reference}`,
+        '',
+        'BOOK',
+        `Title: ${value('title')}`,
+        `Author: ${value('author')}`,
+        `ISBN: ${value('isbn')}`,
+        `Publisher / imprint: ${value('publisher') || '—'}`,
+        '',
+        `CATEGORIES (${categories.length})`,
+        ...categories.map((name) => `- ${name}`),
+        `Total fee: ${currency}${categories.length * fee} (${categories.length} × ${currency}${fee})`,
+        '',
+        'DESCRIPTION',
+        value('description'),
+        '',
+        'STATEMENT',
+        value('statement'),
+        '',
+        'SUBMITTED BY',
+        `Name: ${value('name')}`,
+        `Email: ${value('email')}`,
+        `Role: ${value('role')}`,
+        `Country: ${value('country')}`,
+      ];
+      return lines.join('\n');
+    };
+
+    const regionFor = (country: string) =>
+      country === 'Pakistan' || country === 'United Kingdom' || country === 'United States'
+        ? country
+        : '';
+
+    const showDelivery = (country: string) => {
+      const offices: Array<{ region: string; contact: string | null; phone: string | null; address: string[] | null }> =
+        JSON.parse(form.dataset.offices ?? '[]');
+      const region = regionFor(country);
+      const office = offices.find((item) => item.region === region);
+      const place = (name: string) => (/^United /.test(name) ? `the ${name}` : name);
+      if (office?.address) {
+        confirmDelivery.textContent = `Deliver copies of the book to the ${place(office.region)} office:`;
+        const who = [office.contact, ...office.address, office.phone].filter(Boolean) as string[];
+        confirmAddress.replaceChildren(
+          ...who.flatMap((line, index) => (index === 0 ? [line] : [document.createElement('br'), line])),
+        );
+      } else if (region) {
+        confirmDelivery.textContent = `The delivery address for ${place(region)} is still to be announced. Email ${submissionsEmail} before sending books.`;
+        confirmAddress.replaceChildren();
+      } else {
+        confirmDelivery.textContent = `Email ${submissionsEmail} to confirm the right delivery address for your country.`;
+        confirmAddress.replaceChildren();
+      }
+    };
+
+    form.addEventListener('change', updateFee);
+    form.addEventListener('input', updateCounters);
+    updateFee();
+    updateCounters();
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const categories = selectedCategories();
+      if (categories.length === 0) {
+        catError.hidden = false;
+        form.querySelector<HTMLInputElement>('input[name="categories"]')?.focus();
+        return;
+      }
+      if (!form.reportValidity()) return;
+
+      const reference = makeReference();
+      const summary = buildSummary(reference, categories);
+      const subject = `${edition} submission ${reference}: ${value('title')}`;
+      const mailto = `mailto:${submissionsEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
+
+      confirmRef.textContent = reference;
+      confirmSummary.textContent = summary;
+      confirmMailto.href = mailto;
+      confirmFee.textContent = `${currency}${categories.length * fee}`;
+      confirmStatus.textContent =
+        'Nothing has been sent yet. Send the details below by email to complete your entry.';
+      showDelivery(value('country'));
+
+      if (endpoint) {
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              reference,
+              year,
+              categories,
+              fee: categories.length * fee,
+              title: value('title'),
+              author: value('author'),
+              isbn: value('isbn'),
+              publisher: value('publisher'),
+              description: value('description'),
+              statement: value('statement'),
+              name: value('name'),
+              email: value('email'),
+              role: value('role'),
+              country: value('country'),
+            }),
+          });
+          if (response.ok) {
+            confirmStatus.textContent =
+              'Your entry has been sent to the awards office. Keep your reference for the payment and the parcel.';
+            document.getElementById('confirm-send')!.hidden = true;
+            (document.getElementById('confirm-send-text') as HTMLElement).textContent =
+              'Your entry has been received. Keep a copy of the details for your records.';
+          }
+        } catch {
+          // Fall back to the email flow; the status text above already explains it.
+        }
+      }
+
+      form.hidden = true;
+      confirmPanel.hidden = false;
+      confirmPanel.focus();
+      confirmPanel.scrollIntoView({ block: 'start' });
+    });
+
+    confirmCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(confirmSummary.textContent ?? '');
+        confirmCopy.textContent = 'Copied';
+      } catch {
+        confirmCopy.textContent = 'Select the text above to copy';
+      }
+      setTimeout(() => {
+        confirmCopy.textContent = 'Copy entry details';
+      }, 2500);
+    });
+
+    confirmAgain.addEventListener('click', () => {
+      form.reset();
+      updateFee();
+      updateCounters();
+      confirmPanel.hidden = true;
+      form.hidden = false;
+      document.getElementById('send-heading-anchor')?.remove();
+      (document.getElementById('f-title') as HTMLInputElement | null)?.focus();
+      window.scrollTo({ top: 0 });
+    });
+  }
+</script>

@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import Deadline from '../components/Deadline.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Guidelines" description={`Eligibility, fees, and how to enter ${site.edition}. ${site.feeDisplay} per category; submissions close ${site.deadlineDisplay}.`}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker" style="color: var(--gold);">Guidelines</p>
+      <h1>Eligibility, fees, and how to enter</h1>
+      <p>Submissions close {site.deadlineDisplay}. <Deadline /></p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap wrap-narrow prose">
+      <h2>Eligibility</h2>
+      <ul class="check-list">
+        {site.eligibility.map((rule) => <li>{rule}</li>)}
+      </ul>
+
+      <h2>Fees</h2>
+      <ul class="check-list">
+        <li>The entry fee is {site.feeDisplay} per category.</li>
+        <li>A book may be entered in more than one category.</li>
+        <li>The fee is charged separately for each category entered.</li>
+        <li>Payment is by {site.payment.method.toLowerCase()}. Quote your submission reference with the payment.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-paper" id="how-to-enter">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker">How to enter</p>
+        <h2>From form to shelf</h2>
+      </div>
+      <ol class="steps on-light">
+        <li>
+          <h3>Choose your categories</h3>
+          <p>Decide which of the {site.categories.length} categories your book belongs in.</p>
+        </li>
+        <li>
+          <h3>Complete the form</h3>
+          <p>
+            Fill in the <a href="/submit/">submission form</a>. It gives you a reference and your
+            total fee.
+          </p>
+        </li>
+        <li>
+          <h3>Pay the entry fee</h3>
+          <p>Transfer the fee and quote your reference.</p>
+        </li>
+        <li>
+          <h3>Send your books</h3>
+          <p>Deliver copies of the book to the office for your region, marked with the reference.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="payment">
+    <div class="wrap wrap-narrow prose">
+      <h2>Payment</h2>
+      <p>Payment is by {site.payment.method.toLowerCase()}. The account details are:</p>
+      <dl class="detail-list">
+        <dt>Bank</dt>
+        <dd>{site.payment.bankName}</dd>
+        <dt>Account title</dt>
+        <dd>{site.payment.accountTitle}</dd>
+        <dt>IBAN</dt>
+        <dd class="mono">{site.payment.iban}</dd>
+      </dl>
+      <p class="pending">{site.payment.note}</p>
+
+      <h2 id="delivery">Sending your books</h2>
+      <p>
+        Books are received at the regional offices listed on the
+        <a href="/contact/">contact page</a>. Mark every parcel with your submission reference.
+      </p>
+
+      <h2>Deadline</h2>
+      <p>
+        Submissions must be made by {site.deadlineDisplay}. Entries made after the deadline shown on
+        the submission page are not accepted.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="wrap wrap-narrow">
+      <div class="section-head">
+        <p class="kicker">Common questions</p>
+        <h2>FAQ</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Can self-published books be entered?</summary>
+          <p>Yes. Self-published books are eligible for submission.</p>
+        </details>
+        <details>
+          <summary>Can I enter one book in more than one category?</summary>
+          <p>Yes. The {site.feeDisplay} fee is charged separately for each category you enter.</p>
+        </details>
+        <details>
+          <summary>What does it cost to enter?</summary>
+          <p>{site.feeDisplay} per category.</p>
+        </details>
+        <details>
+          <summary>When do submissions close?</summary>
+          <p>{site.deadlineDisplay}.</p>
+        </details>
+        <details>
+          <summary>How do I pay?</summary>
+          <p>
+            By {site.payment.method.toLowerCase()} to {site.payment.accountTitle} at
+            {site.payment.bankName}. The full details are in the <a href="#payment">payment section</a> above.
+          </p>
+        </details>
+        <details>
+          <summary>Where do I send my books?</summary>
+          <p>
+            To the office for your region. The addresses are on the
+            <a href="/contact/">contact page</a>.
+          </p>
+        </details>
+        <details>
+          <summary>Who can submit?</summary>
+          <p>
+            Independent publishers, self-published authors, small presses, and university presses,
+            from anywhere in the world.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+</Base>

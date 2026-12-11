@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import Deadline from '../components/Deadline.astro';
+import { site } from '../data/site';
+import sealGoldUrl from '../../brand/logo/qalam-awards-seal-gold.svg?url';
+---
+
+<Base>
+  <section class="hero on-dark">
+    <div class="wrap">
+      <img class="hero-seal" src={sealGoldUrl} alt="Qalam Awards seal: a pen nib inside a laurel wreath" width="168" height="168" />
+      <p class="kicker">{site.year} · Open for submissions</p>
+      <h1>{site.name}</h1>
+      <hr class="rule center" />
+      <p class="hero-tagline">{site.tagline}</p>
+      <p class="hero-lede">{site.intro}</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/submit/">Submit your book</a>
+        <a class="btn btn-outline" href="/guidelines/">Read the guidelines</a>
+      </div>
+      <dl class="hero-meta">
+        <div>
+          <dt>Deadline</dt>
+          <dd>{site.deadlineDisplay}</dd>
+        </div>
+        <div>
+          <dt>Entry fee</dt>
+          <dd>{site.feeDisplay} per category</dd>
+        </div>
+        <div>
+          <dt>Time remaining</dt>
+          <dd><Deadline /></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker">Categories</p>
+        <h2>Six categories, one standard</h2>
+        <p>
+          A book may be entered in more than one category. The {site.feeDisplay} fee is charged separately for each.
+        </p>
+      </div>
+      <ul class="cat-grid">
+        {site.categories.map((category) => <CategoryCard category={category} />)}
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-outline-navy" href="/categories/">All categories</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How to enter</p>
+        <h2>Four steps from form to shelf</h2>
+      </div>
+      <ol class="steps on-light">
+        <li>
+          <h3>Choose your categories</h3>
+          <p>Select every category your book qualifies for. Each one is judged and charged separately.</p>
+        </li>
+        <li>
+          <h3>Complete the form</h3>
+          <p>Give the title, author, and ISBN, a brief description, and a statement on why the book deserves the award.</p>
+        </li>
+        <li>
+          <h3>Pay the entry fee</h3>
+          <p>{site.feeDisplay} per category, paid by {site.payment.method.toLowerCase()}. Quote your submission reference.</p>
+        </li>
+        <li>
+          <h3>Send your books</h3>
+          <p>Deliver copies of the book to the office for your region, marked with the same reference.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-navy on-dark">
+    <div class="wrap">
+      <div class="fee-band">
+        <div>
+          <div class="fee-amount">{site.feeDisplay}</div>
+          <span class="fee-unit">per category</span>
+        </div>
+        <div>
+          <h2 style="font-size: clamp(1.75rem, 3.5vw, 2.25rem);">Open to the independent press, worldwide</h2>
+          <ul class="check-list" style="margin-top: 1.25rem; color: var(--mist);">
+            <li>Independent publishers, small presses, and university presses</li>
+            <li>Self-published authors</li>
+            <li>Entries accepted from any country</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker">Our supporters</p>
+        <h2>Supporters</h2>
+      </div>
+      <ul class="supporters">
+        {site.supporters.map((name) => <li>{name}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap wrap-narrow" style="text-align: center;">
+      <p class="kicker">Questions</p>
+      <h2 style="font-size: clamp(2rem, 4.5vw, 3rem); margin-top: 0.75rem;">Talk to the awards office</h2>
+      <p style="margin-top: 1rem; color: var(--slate);">
+        Ask about eligibility, categories, payment, or delivery before you submit.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-navy" href={`mailto:${site.emails.general}`}>Email us</a>
+        <a class="btn btn-outline-navy" href="/contact/">All contact details</a>
+      </div>
+    </div>
+  </section>
+</Base>

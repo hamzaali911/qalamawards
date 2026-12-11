@@ -1,16 +1,10 @@
 # Dependencies
 node_modules/
-vendor/
-.venv/
-__pycache__/
 
 # Build output
 dist/
-build/
-.next/
-.nuxt/
-.output/
-.cache/
+.astro/
+.vercel/
 *.log
 
 # Environment and secrets

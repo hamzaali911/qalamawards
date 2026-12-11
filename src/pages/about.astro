@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="About" description={`About ${site.edition}: an award for books from independent publishers, self-published authors, small presses, and university presses worldwide.`}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker" style="color: var(--gold);">About</p>
+      <h1>About the award</h1>
+      <p>{site.tagline}.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap wrap-narrow prose">
+      <h2>What the award is for</h2>
+      <p>{site.intro}</p>
+      <p>
+        {site.edition} accepts books in {site.categories.length} categories. Entry is by submission form,
+        with a fee of {site.feeDisplay} per category, and closes on {site.deadlineDisplay}.
+      </p>
+
+      <h2>The name</h2>
+      <p>
+        <em>Qalam</em> is the Arabic and Urdu word for pen. The seal of the award shows a pen nib
+        inside a laurel wreath, and the tagline says the rest: {site.tagline.toLowerCase()}.
+      </p>
+
+      <h2>Who can enter</h2>
+      <ul class="check-list">
+        <li>Independent publishers</li>
+        <li>Self-published authors</li>
+        <li>Small presses</li>
+        <li>University presses</li>
+      </ul>
+      <p>
+        Entries are accepted worldwide. The full rules are on the
+        <a href="/guidelines/">guidelines page</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker">Our supporters</p>
+        <h2>Supporters</h2>
+      </div>
+      <ul class="supporters">
+        {site.supporters.map((name) => <li>{name}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
