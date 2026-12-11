@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import Deadline from '../components/Deadline.astro';
+import Faq from '../components/Faq.astro';
+import Star from '../components/Star.astro';
+import { site } from '../data/site';
+
+const mba = site.muslimBookAwards;
+const faqs = site.faqGroups.find((group) => group.slug === 'muslim-book-awards')?.items ?? [];
+---
+
+<Base title="Muslim Book Awards" description={`The Muslim Book Awards: ${mba.categories.length} categories within ${site.edition} for books on Islam and Muslim life. ${site.feeDisplay} per category; submissions close ${site.deadlineDisplay}.`}>
+  <section class="hero mba-hero on-dark">
+    <div class="wrap">
+      <Star size={84} />
+      <p class="kicker">{site.edition} · {mba.kicker}</p>
+      <h1>{mba.title}</h1>
+      <hr class="rule center" />
+      <blockquote class="mba-epigraph center">
+        <p>“{mba.epigraph.text}”</p>
+        <cite>{mba.epigraph.source}</cite>
+      </blockquote>
+      <p class="hero-lede">{mba.blurb}</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/submit/#cg-muslim-book-awards">Submit your book</a>
+        <a class="btn btn-outline" href="#categories">See the categories</a>
+      </div>
+      <dl class="hero-meta">
+        <div>
+          <dt>Categories</dt>
+          <dd>{mba.categories.length}</dd>
+        </div>
+        <div>
+          <dt>Entry fee</dt>
+          <dd>{site.feeDisplay} per category</dd>
+        </div>
+        <div>
+          <dt>Deadline</dt>
+          <dd>{site.deadlineDisplay}</dd>
+        </div>
+        <div>
+          <dt>Time remaining</dt>
+          <dd><Deadline /></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="story-head">
+          <p class="kicker">Why a dedicated award</p>
+          <h2>The pen, honoured</h2>
+          <hr class="rule" />
+        </div>
+        <div class="story-body">
+          <p>{mba.intro}</p>
+          {mba.why.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-parchment" id="categories">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker">Categories</p>
+        <h2>{mba.categories.length} categories</h2>
+        <p>
+          A book may be entered in more than one category, and in the
+          <a href="/categories/">general categories</a> as well. The {site.feeDisplay} fee is charged
+          separately for each.
+        </p>
+      </div>
+      <ul class="cat-grid">
+        {mba.categories.map((category) => <CategoryCard category={category} headingLevel="h3" />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="story-head">
+          <p class="kicker">Who can enter</p>
+          <h2>The same rules, the same standard</h2>
+        </div>
+        <div>
+          <p>{mba.rules}</p>
+          <ul class="check-list" style="margin-top: 1.5rem;">
+            {site.eligibility.map((rule) => <li>{rule}</li>)}
+          </ul>
+          <p style="margin-top: 1.5rem;">
+            Payment details and delivery addresses are on the
+            <a href="/guidelines/">guidelines page</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" style="padding-top: 0;">
+    <div class="wrap wrap-narrow">
+      <div class="section-head center">
+        <p class="kicker">Questions</p>
+        <h2>About the Muslim Book Awards</h2>
+      </div>
+      <Faq items={faqs} />
+      <div class="hero-actions">
+        <a class="btn btn-outline-navy" href="/faq/">All questions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-navy on-dark cta-band">
+    <div class="wrap">
+      <h2>Enter the Muslim Book Awards</h2>
+      <p>Complete the submission form before {site.deadlineDisplay}.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/submit/#cg-muslim-book-awards">Submit your book</a>
+        <a class="btn btn-outline" href="/contact/">Talk to the awards office</a>
+      </div>
+    </div>
+  </section>
+</Base>

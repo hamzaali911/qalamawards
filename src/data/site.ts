@@ -1,7 +1,7 @@
 import sealGoldUrl from '../../brand/logo/qalam-awards-seal-gold.svg?url';
 import sealNavyUrl from '../../brand/logo/qalam-awards-seal-navy.svg?url';
 import sealOneColourUrl from '../../brand/logo/qalam-awards-seal-one-colour.svg?url';
-import { categories, categoryGroups } from './categories';
+import { categories, categoryGroups, generalGroups, muslimBookAwards } from './categories';
 
 export type { Category, CategoryGroup } from './categories';
 
@@ -47,7 +47,7 @@ export const site = {
   tagline: 'For books worth the ink',
   url: 'https://qalamawards.org',
   description:
-    `Qalam Award 2026 is open to independent publishers, self-published authors, small presses, and university presses worldwide. ${categories.length} categories. Submissions close 25 December 2026.`,
+    `Qalam Award 2026 is open to independent publishers, self-published authors, small presses, and university presses worldwide. ${categories.length} categories, including the Muslim Book Awards. Submissions close 25 December 2026.`,
   intro:
     'Open to independent publishers, self-published authors, small presses, and university presses worldwide, the award celebrates the creativity, diversity, and quality shaping today’s publishing landscape.',
 
@@ -85,6 +85,28 @@ export const site = {
   /** Defined in ./categories.ts. */
   categories,
   categoryGroups,
+  generalGroups,
+
+  /**
+   * Muslim Book Awards: a named set of categories with its own page.
+   * Draft copy written for the organiser; review before launch.
+   */
+  muslimBookAwards: {
+    ...muslimBookAwards,
+    kicker: 'A dedicated honour',
+    epigraph: {
+      text: 'Nūn. By the pen and what they inscribe.',
+      source: 'Qur’an 68:1, Surah al-Qalam',
+    },
+    intro:
+      'The pen holds an honoured place in the Islamic tradition, and it gives this award its name. The Muslim Book Awards are a dedicated set of categories within the Qalam Awards for books on Islam and Muslim life: scholarship, history, stories, poetry, and the books that raise the next generation of readers.',
+    why: [
+      'Muslim authors and publishers produce a wide and serious body of work. Much of it comes from small and independent presses, and much of it never reaches readers beyond its own community.',
+      'These awards exist to recognise the best of that writing with care, and to help it travel: to bookshops, libraries, schools and homes, wherever there are readers looking for it.',
+    ],
+    rules:
+      'The Muslim Book Awards follow the same rules as every Qalam Award category. They are open worldwide to independent publishers, self-published authors, small presses, and university presses.',
+  },
 
   /** Eligibility rules, as supplied by the organiser. */
   eligibility: [
@@ -343,6 +365,28 @@ export const site = {
         {
           q: 'Which office should I use if I live in another country?',
           a: 'Ask the awards office before you post. Write to submission@qalamawards.org or message us on WhatsApp and we will tell you which office to use.',
+        },
+      ],
+    },
+    {
+      slug: 'muslim-book-awards',
+      title: 'Muslim Book Awards',
+      items: [
+        {
+          q: 'What are the Muslim Book Awards?',
+          a: `A dedicated set of ${muslimBookAwards.categories.length} categories within the Qalam Awards for books on Islam and Muslim life, from Qur’anic studies and Seerah to Muslim fiction and Islamic children’s books.`,
+        },
+        {
+          q: 'Who can enter the Muslim Book Awards?',
+          a: 'The same rules apply as for every Qalam Award category. They are open worldwide to independent publishers, self-published authors, small presses, and university presses.',
+        },
+        {
+          q: 'Can I enter a book in a Muslim Book Awards category and a general category?',
+          a: 'Yes. A book may be entered in any categories it fits. The $89 fee is charged separately for each category entered.',
+        },
+        {
+          q: 'How do I enter the Muslim Book Awards?',
+          a: 'Use the same submission form. The Muslim Book Awards categories are listed in their own section of the form.',
         },
       ],
     },

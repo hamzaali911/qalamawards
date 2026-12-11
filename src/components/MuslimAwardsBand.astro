@@ -1,0 +1,37 @@
+---
+import Star from './Star.astro';
+import { site } from '../data/site';
+
+const mba = site.muslimBookAwards;
+const shown = mba.categories.slice(0, 10);
+---
+
+<section class="mba-band on-dark" id="muslim-book-awards">
+  <div class="wrap">
+    <div class="mba-grid">
+      <div>
+        <Star />
+        <p class="kicker">{mba.kicker}</p>
+        <h2>{mba.title}</h2>
+        <blockquote class="mba-epigraph">
+          <p>“{mba.epigraph.text}”</p>
+          <cite>{mba.epigraph.source}</cite>
+        </blockquote>
+        <p class="mba-intro">{mba.intro}</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href={mba.page}>Explore the {mba.categories.length} categories</a>
+          <a class="btn btn-outline" href="/submit/#cg-muslim-book-awards">Submit your book</a>
+        </div>
+      </div>
+      <div class="mba-panel">
+        <p class="kicker">{mba.categories.length} categories, including</p>
+        <ul>
+          {shown.map((category) => <li>{category.name}</li>)}
+        </ul>
+        <p class="mba-more">
+          <a href={mba.page}>and {mba.categories.length - shown.length} more</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

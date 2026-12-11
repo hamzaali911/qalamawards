@@ -3,7 +3,11 @@ import Base from '../layouts/Base.astro';
 import Deadline from '../components/Deadline.astro';
 import Faq from '../components/Faq.astro';
 import FitCards from '../components/FitCards.astro';
+import MuslimAwardsBand from '../components/MuslimAwardsBand.astro';
 import { site } from '../data/site';
+
+const mba = site.muslimBookAwards;
+const generalCount = site.generalGroups.reduce((sum, group) => sum + group.categories.length, 0);
 import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
 ---
 
@@ -20,6 +24,12 @@ import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
         <a class="btn btn-gold" href="/submit/">Submit your book</a>
         <a class="btn btn-outline" href="/guidelines/">Read the guidelines</a>
       </div>
+      <p class="hero-flag">
+        <a href="/muslim-book-awards/">
+          <span>Now including</span> the Muslim Book Awards · {mba.categories.length} categories
+          <span aria-hidden="true">→</span>
+        </a>
+      </p>
       <dl class="hero-meta">
         <div>
           <dt>Deadline</dt>
@@ -91,14 +101,14 @@ import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
         <p class="kicker">Categories</p>
         <h2>{site.categories.length} categories, one standard</h2>
         <p>
-          From literary fiction to pop-up books, there is a place for almost every kind of book. A
-          book may be entered in more than one category; the {site.feeDisplay} fee is charged
-          separately for each.
+          {generalCount} general categories, from literary fiction to pop-up books, and
+          {mba.categories.length} more in the Muslim Book Awards. A book may be entered in more than
+          one category; the {site.feeDisplay} fee is charged separately for each.
         </p>
       </div>
       <ul class="group-grid">
         {
-          site.categoryGroups.map((group) => (
+          site.generalGroups.map((group) => (
             <li>
               <a class="group-card" href={`/categories/#${group.slug}`}>
                 <span class="group-count">{group.categories.length} categories</span>
@@ -115,7 +125,9 @@ import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
     </div>
   </section>
 
-  <section class="section section-paper" style="padding-top: 0;">
+  <MuslimAwardsBand />
+
+  <section class="section section-paper">
     <div class="wrap">
       <div class="section-head center">
         <p class="kicker">Who it is for</p>

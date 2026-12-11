@@ -24,7 +24,7 @@ const groupNames = site.categoryGroups.map((group) => group.title).join(', ');
         {
           site.categoryGroups.map((group) => (
             <li>
-              <a href={`#${group.slug}`}>
+              <a href={`#${group.slug}`} class={group.page ? 'is-featured' : undefined}>
                 {group.title} <span>{group.categories.length}</span>
               </a>
             </li>
@@ -41,7 +41,10 @@ const groupNames = site.categoryGroups.map((group) => group.title).join(', ');
           <div class="cat-group" id={group.slug}>
             <div class="cat-group-head">
               <h2>{group.title}</h2>
-              <p>{group.blurb}</p>
+              <p>
+                {group.blurb}
+                {group.page && <a href={group.page}>About the {group.title}</a>}
+              </p>
             </div>
             <ul class="cat-grid">
               {group.categories.map((category) => <CategoryCard category={category} headingLevel="h3" />)}

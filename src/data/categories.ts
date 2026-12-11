@@ -20,10 +20,18 @@ export interface CategoryGroup {
   slug: string;
   title: string;
   blurb: string;
+  /** A named award with its own page, shown apart from the general groups. */
+  page?: string;
   categories: Category[];
 }
 
-const groupsInput: { slug: string; title: string; blurb: string; categories: CategoryInput[] }[] = [
+const groupsInput: {
+  slug: string;
+  title: string;
+  blurb: string;
+  page?: string;
+  categories: CategoryInput[];
+}[] = [
   {
     slug: 'fiction',
     title: 'Fiction',
@@ -116,6 +124,34 @@ const groupsInput: { slug: string; title: string; blurb: string; categories: Cat
       { name: 'Illustration', description: 'Illustrated books, judged on the artwork.' },
     ],
   },
+  {
+    slug: 'muslim-book-awards',
+    title: 'Muslim Book Awards',
+    blurb: 'Books on Islam and Muslim life, from scholarship to stories for children.',
+    page: '/muslim-book-awards/',
+    categories: [
+      { name: 'Qur’anic Studies & Tafsir', description: 'Translations of the meaning of the Qur’an, commentary, and Qur’anic studies.' },
+      { name: 'Hadith & Sunnah', description: 'Collections, commentary and studies of the Prophetic tradition.' },
+      { name: 'Seerah', description: 'Books on the life of the Prophet Muhammad (peace be upon him).' },
+      { name: 'Muslim Biography & Memoir', description: 'Lives of the Companions, scholars, and Muslims past and present.' },
+      { name: 'Islamic History & Civilisation', description: 'The history, societies and heritage of the Muslim world.' },
+      { name: 'Aqidah & Islamic Thought', description: 'Belief, theology, philosophy and contemporary Islamic thought.' },
+      { name: 'Fiqh & Islamic Law', description: 'Jurisprudence, rulings and legal studies.' },
+      { name: 'Worship & Devotion', description: 'Guides to prayer, fasting, Hajj and Umrah, and collections of du’a and dhikr.' },
+      { name: 'Spirituality & Character', description: 'Purification of the heart and personal development grounded in Islamic teaching.' },
+      { name: 'Introducing Islam', description: 'Introductions to Islam for new Muslims and general readers.' },
+      { name: 'Muslim Family & Marriage', description: 'Marriage, parenting and family life in the light of Islamic teaching.' },
+      { name: 'Islamic Finance & Economics', description: 'Islamic banking, finance, trade and economic thought.' },
+      { name: 'Muslim Women’s Voices', description: 'Books by or about Muslim women.' },
+      { name: 'Muslim Fiction', description: 'Novels and stories that reflect Muslim life, faith and experience.' },
+      { name: 'Islamic Poetry', description: 'Devotional and reflective verse, including hamd and naat.' },
+      { name: 'Islamic Children’s Books', description: 'Stories and picture books that introduce children to faith and good character.' },
+      { name: 'Muslim Young Adult', description: 'Fiction and non-fiction written for Muslim teenagers.' },
+      { name: 'Islamic Education & Curriculum', description: 'Textbooks and learning resources for schools, madrasas and home study.' },
+      { name: 'Islamic Art & Calligraphy', description: 'Books on calligraphy, architecture and the arts of the Muslim world.' },
+      { name: 'Translated Islamic Works', description: 'Classical or contemporary Islamic works translated from one language into another.' },
+    ],
+  },
 ];
 
 const slugify = (value: string) =>
@@ -142,3 +178,13 @@ export const categoryGroups: CategoryGroup[] = groupsInput.map((group) => ({
 }));
 
 export const categories: Category[] = categoryGroups.flatMap((group) => group.categories);
+
+/** Groups without a page of their own. */
+export const generalGroups = categoryGroups.filter((group) => !group.page);
+
+export const muslimBookAwards = categoryGroups.find((group) => group.slug === 'muslim-book-awards')!;
+
+// The submission form identifies categories by name, so names must be unique.
+const names = categories.map((category) => category.name);
+const duplicate = names.find((name, index) => names.indexOf(name) !== index);
+if (duplicate) throw new Error(`Duplicate category name: ${duplicate}`);
