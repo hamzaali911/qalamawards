@@ -72,10 +72,10 @@ export const site = {
 
   /**
    * Social channels, shown in the footer and on the contact page.
-   * Facebook is left out until the organiser supplies the page address.
    */
   social: [
     { name: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/company/145586584/' },
+    { name: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/profile.php?id=61597376014135' },
     { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/qalamawards' },
   ] as { name: string; icon: 'linkedin' | 'instagram' | 'facebook'; url: string }[],
 
