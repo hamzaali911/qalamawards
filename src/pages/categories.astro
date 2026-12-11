@@ -4,26 +4,33 @@ import CategoryCard from '../components/CategoryCard.astro';
 import { site } from '../data/site';
 ---
 
-<Base title="Categories" description={`The ${site.categories.length} categories of ${site.edition}. Entry fee ${site.feeDisplay} per category.`}>
-  <header class="page-head">
+<Base title="Categories" description={`The ${site.categories.length} categories of ${site.edition}: ${site.categories.map((c) => c.name).join(', ')}.`}>
+  <section class="page-head">
     <div class="wrap">
-      <p class="kicker" style="color: var(--gold);">Categories</p>
-      <h1>The six categories</h1>
+      <p class="kicker">Categories</p>
+      <h1>Six categories</h1>
       <p>
         A book may be entered in more than one category. The {site.feeDisplay} fee is charged
         separately for each.
       </p>
     </div>
-  </header>
+  </section>
 
   <section class="section">
     <div class="wrap">
       <ul class="cat-grid">
         {site.categories.map((category) => <CategoryCard category={category} headingLevel="h2" />)}
       </ul>
+    </div>
+  </section>
+
+  <section class="section section-navy on-dark cta-band">
+    <div class="wrap">
+      <h2>Ready to enter?</h2>
+      <p>Read the guidelines, then complete the submission form.</p>
       <div class="hero-actions">
-        <a class="btn btn-navy" href="/submit/">Submit your book</a>
-        <a class="btn btn-outline-navy" href="/guidelines/">Read the guidelines</a>
+        <a class="btn btn-gold" href="/submit/">Submit your book</a>
+        <a class="btn btn-outline" href="/guidelines/">Read the guidelines</a>
       </div>
     </div>
   </section>

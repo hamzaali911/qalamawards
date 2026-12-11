@@ -1,0 +1,45 @@
+---
+import { site } from '../data/site';
+import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
+
+const nav = [
+  { href: '/about/', label: 'About' },
+  { href: '/categories/', label: 'Categories' },
+  { href: '/guidelines/', label: 'Guidelines' },
+  { href: '/faq/', label: 'FAQ' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<header class="site-header on-dark">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <img src={sealGold.src} alt="" width="44" height="44" />
+      <span class="brand-name">{site.name}</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            class="btn btn-gold btn-sm"
+            href="/submit/"
+            aria-current={path === '/submit/' ? 'page' : undefined}
+          >
+            Submit your book
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

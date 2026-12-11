@@ -1,55 +1,98 @@
 ---
 import Base from '../layouts/Base.astro';
+import FitCards from '../components/FitCards.astro';
 import { site } from '../data/site';
 ---
 
-<Base title="About" description={`About ${site.edition}: an award for books from independent publishers, self-published authors, small presses, and university presses worldwide.`}>
-  <header class="page-head">
+<Base title="About" description={`Why the ${site.name} exist: recognition for books from independent publishers, self-published authors, small presses, and university presses worldwide.`}>
+  <section class="page-head">
     <div class="wrap">
       <p class="kicker" style="color: var(--gold);">About</p>
       <h1>About the award</h1>
       <p>{site.tagline}.</p>
     </div>
-  </header>
+  </section>
 
   <section class="section">
-    <div class="wrap wrap-narrow prose">
-      <h2>What the award is for</h2>
-      <p>{site.intro}</p>
-      <p>
-        {site.edition} accepts books in {site.categories.length} categories. Entry is by submission form,
-        with a fee of {site.feeDisplay} per category, and closes on {site.deadlineDisplay}.
-      </p>
-
-      <h2>The name</h2>
-      <p>
-        <em>Qalam</em> is the Arabic and Urdu word for pen. The seal of the award shows a pen nib
-        inside a laurel wreath, and the tagline says the rest: {site.tagline.toLowerCase()}.
-      </p>
-
-      <h2>Who can enter</h2>
-      <ul class="check-list">
-        <li>Independent publishers</li>
-        <li>Self-published authors</li>
-        <li>Small presses</li>
-        <li>University presses</li>
-      </ul>
-      <p>
-        Entries are accepted worldwide. The full rules are on the
-        <a href="/guidelines/">guidelines page</a>.
-      </p>
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="story-head">
+          <p class="kicker">{site.story.kicker}</p>
+          <h2>{site.story.headline}</h2>
+          <hr class="rule" />
+        </div>
+        <div class="story-body">
+          {site.story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <p>{site.intro}</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section section-paper">
+  <section class="section section-navy on-dark pull-band">
+    <div class="wrap">
+      <blockquote>{site.story.pull}</blockquote>
+    </div>
+  </section>
+
+  <section class="section section-parchment">
     <div class="wrap">
       <div class="section-head center">
-        <p class="kicker">Our supporters</p>
-        <h2>Supporters</h2>
+        <p class="kicker">What recognition does</p>
+        <h2>Why an award is good for a book</h2>
       </div>
-      <ul class="supporters">
-        {site.supporters.map((name) => <li>{name}</li>)}
+      <ul class="benefits">
+        {
+          site.benefits.map((benefit) => (
+            <li class="benefit">
+              <h3>{benefit.title}</h3>
+              <p>{benefit.text}</p>
+            </li>
+          ))
+        }
       </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="story-head">
+          <p class="kicker">The name</p>
+          <h2>Qalam means pen</h2>
+        </div>
+        <div>
+          <p>
+            <em>Qalam</em> is the Arabic and Urdu word for pen. The seal of the award shows a pen
+            nib inside a laurel wreath: the writer’s instrument, encircled by the mark of honour.
+          </p>
+          <p style="margin-top: 1.1rem;">
+            The tagline says the rest. A book that is worth the ink is one worth writing, worth
+            printing, and worth reading.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker">Who it is for</p>
+        <h2>Is the Qalam Award right for your book?</h2>
+      </div>
+      <FitCards />
+    </div>
+  </section>
+
+  <section class="section section-navy on-dark cta-band">
+    <div class="wrap">
+      <h2>Six categories, open worldwide</h2>
+      <p>Entries cost {site.feeDisplay} per category and close on {site.deadlineDisplay}.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/submit/">Submit your book</a>
+        <a class="btn btn-outline" href="/categories/">See the categories</a>
+      </div>
     </div>
   </section>
 </Base>

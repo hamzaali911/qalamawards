@@ -1,0 +1,22 @@
+---
+import { site, type Faq } from '../data/site';
+
+interface Props {
+  /** Questions to show. Defaults to the featured ones from every group. */
+  items?: Faq[];
+}
+
+const { items = site.faqGroups.flatMap((group) => group.items).filter((item) => item.featured) } =
+  Astro.props;
+---
+
+<div class="faq">
+  {
+    items.map((item) => (
+      <details>
+        <summary>{item.q}</summary>
+        <p>{item.a}</p>
+      </details>
+    ))
+  }
+</div>

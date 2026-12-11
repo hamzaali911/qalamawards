@@ -1,0 +1,36 @@
+---
+import Deadline from './Deadline.astro';
+import { site } from '../data/site';
+---
+
+<aside class="sticky-cta on-dark" data-sticky-cta data-deadline={site.deadline} aria-label="Submit your book">
+  <div class="wrap">
+    <p>
+      <span class="sticky-label">Submissions close </span><strong>{site.deadlineDisplay}</strong><span class="sticky-sep"> · </span><Deadline />
+    </p>
+    <a class="btn btn-gold btn-sm" href="/submit/">Submit your book</a>
+  </div>
+</aside>
+
+<script>
+  // Shows the bar once the visitor has scrolled past the first screen, and hides it
+  // again when the footer is on screen so it never covers the footer links.
+  const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
+  const footer = document.querySelector<HTMLElement>('.site-footer');
+  if (bar) {
+    const closed = Date.parse(`${bar.dataset.deadline}T23:59:59Z`) < Date.now();
+    let footerVisible = false;
+    const update = () => {
+      const show = !closed && !footerVisible && window.scrollY > window.innerHeight * 0.6;
+      bar.classList.toggle('is-visible', show);
+    };
+    if (footer && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        footerVisible = entries[0].isIntersecting;
+        update();
+      }).observe(footer);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>

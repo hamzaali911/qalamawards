@@ -1,151 +1,184 @@
 ---
 import Base from '../layouts/Base.astro';
 import Deadline from '../components/Deadline.astro';
+import Faq from '../components/Faq.astro';
 import { site } from '../data/site';
+
+const paymentFaqs = site.faqGroups.find((group) => group.slug === 'payment-and-delivery')?.items ?? [];
 ---
 
 <Base title="Guidelines" description={`Eligibility, fees, and how to enter ${site.edition}. ${site.feeDisplay} per category; submissions close ${site.deadlineDisplay}.`}>
-  <header class="page-head">
+  <section class="page-head">
     <div class="wrap">
-      <p class="kicker" style="color: var(--gold);">Guidelines</p>
+      <p class="kicker">Guidelines</p>
       <h1>Eligibility, fees, and how to enter</h1>
       <p>Submissions close {site.deadlineDisplay}. <Deadline /></p>
     </div>
-  </header>
+  </section>
 
   <section class="section">
-    <div class="wrap wrap-narrow prose">
-      <h2>Eligibility</h2>
+    <div class="wrap wrap-narrow">
+      <div class="section-head">
+        <p class="kicker">Eligibility</p>
+        <h2>Who and what can enter</h2>
+      </div>
       <ul class="check-list">
         {site.eligibility.map((rule) => <li>{rule}</li>)}
-      </ul>
-
-      <h2>Fees</h2>
-      <ul class="check-list">
-        <li>The entry fee is {site.feeDisplay} per category.</li>
-        <li>A book may be entered in more than one category.</li>
-        <li>The fee is charged separately for each category entered.</li>
-        <li>All fees are in US dollars (USD).</li>
-        <li>Payment is by {site.payment.method.toLowerCase()}. Quote your submission reference with the payment.</li>
       </ul>
     </div>
   </section>
 
-  <section class="section section-paper" id="how-to-enter">
+  <section class="section section-parchment">
+    <div class="wrap wrap-narrow">
+      <div class="section-head">
+        <p class="kicker">Fees</p>
+        <h2>The entry fee</h2>
+      </div>
+      <dl class="detail-list">
+        <dt>Entry fee</dt>
+        <dd>{site.feeDisplay} per category</dd>
+        <dt>Currency</dt>
+        <dd>US dollars (USD)</dd>
+        <dt>Multiple categories</dt>
+        <dd>Allowed. The fee is charged separately for each category entered.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="how-to-enter">
     <div class="wrap">
       <div class="section-head center">
         <p class="kicker">How to enter</p>
-        <h2>From form to shelf</h2>
+        <h2>Four steps from form to shelf</h2>
       </div>
       <ol class="steps on-light">
         <li>
           <h3>Choose your categories</h3>
-          <p>Decide which of the {site.categories.length} categories your book belongs in.</p>
+          <p>
+            Decide which of the <a href="/categories/">{site.categories.length} categories</a> your
+            book belongs in. Each one is judged and charged separately.
+          </p>
         </li>
         <li>
           <h3>Complete the form</h3>
           <p>
-            Fill in the <a href="/submit/">submission form</a>. It gives you a reference and your
-            total fee.
+            Fill in the <a href="/submit/">submission form</a> with the book’s title, author, and
+            ISBN, a brief description, and a statement on why it should be considered for the award.
+            The form gives you a submission reference and your total fee.
           </p>
         </li>
         <li>
           <h3>Pay the entry fee</h3>
-          <p>Transfer the fee and quote your reference.</p>
+          <p>
+            Pay by {site.payment.method.toLowerCase()} and quote your submission reference with the
+            payment. Account details are shown on the submission page and listed below.
+          </p>
         </li>
         <li>
           <h3>Send your books</h3>
-          <p>Deliver copies of the book to the office for your region, marked with the reference.</p>
+          <p>
+            Deliver copies of the book to the office for your region, marked with the same reference.
+            Addresses are listed below.
+          </p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="section" id="payment">
-    <div class="wrap wrap-narrow prose">
-      <h2>Payment</h2>
-      <p>Payment is by {site.payment.method.toLowerCase()}, to the account for your region.</p>
+  <section class="section section-parchment" id="payment">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker">Payment</p>
+        <h2>Bank details by region</h2>
+        <p>{site.payment.note}</p>
+      </div>
+      <div class="info-grid">
+        {
+          site.payment.accounts.map((account) => (
+            <div class="info-card">
+              <h3>{account.region}</h3>
+              <dl class="detail-list" style="margin-top: 1rem;">
+                {
+                  account.details.map((detail) => (
+                    <>
+                      <dt>{detail.label}</dt>
+                      <dd class={detail.mono ? 'mono' : undefined}>{detail.value}</dd>
+                    </>
+                  ))
+                }
+              </dl>
+            </div>
+          ))
+        }
+      </div>
       {
-        site.payment.accounts.map((account) => (
-          <>
-            <h3>{account.region}</h3>
-            <dl class="detail-list">
-              {
-                account.details.map((d) => (
-                  <>
-                    <dt>{d.label}</dt>
-                    <dd class={d.mono ? 'mono' : undefined}>{d.value}</dd>
-                  </>
-                ))
-              }
-            </dl>
-          </>
-        ))
+        site.payment.pendingRegions.length > 0 && (
+          <p class="pending center" style="margin-top: 1.5rem;">
+            Bank details for {site.payment.pendingRegions.join(' and ')} are yet to be announced.
+            Please <a href="/contact/">contact the awards office</a> if you need them.
+          </p>
+        )
       }
-      <p class="pending">
-        Bank details for {site.payment.pendingRegions.join(' and ')} will be announced.
-        Contact us if you need them before then.
-      </p>
-      <p>{site.payment.note}</p>
-
-      <h2 id="delivery">Sending your books</h2>
-      <p>
-        Books are received at the regional offices listed on the
-        <a href="/contact/">contact page</a>. Mark every parcel with your submission reference.
-      </p>
-
-      <h2>Deadline</h2>
-      <p>
-        Submissions must be made by {site.deadlineDisplay}. Entries made after the deadline shown on
-        the submission page are not accepted.
-      </p>
     </div>
   </section>
 
-  <section class="section section-paper">
-    <div class="wrap wrap-narrow">
-      <div class="section-head">
-        <p class="kicker">Common questions</p>
-        <h2>FAQ</h2>
+  <section class="section" id="delivery">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker">Delivery</p>
+        <h2>Where to send your books</h2>
+        <p>Mark every parcel with your submission reference.</p>
       </div>
-      <div class="faq">
-        <details>
-          <summary>Can self-published books be entered?</summary>
-          <p>Yes. Self-published books are eligible for submission.</p>
-        </details>
-        <details>
-          <summary>Can I enter one book in more than one category?</summary>
-          <p>Yes. The {site.feeDisplay} fee is charged separately for each category you enter.</p>
-        </details>
-        <details>
-          <summary>What does it cost to enter?</summary>
-          <p>{site.feeDisplay} per category.</p>
-        </details>
-        <details>
-          <summary>When do submissions close?</summary>
-          <p>{site.deadlineDisplay}.</p>
-        </details>
-        <details>
-          <summary>How do I pay?</summary>
-          <p>
-            By {site.payment.method.toLowerCase()} to {site.payment.accountTitle} at
-            {site.payment.bankName}. The full details are in the <a href="#payment">payment section</a> above.
-          </p>
-        </details>
-        <details>
-          <summary>Where do I send my books?</summary>
-          <p>
-            To the office for your region. The addresses are on the
-            <a href="/contact/">contact page</a>.
-          </p>
-        </details>
-        <details>
-          <summary>Who can submit?</summary>
-          <p>
-            Independent publishers, self-published authors, small presses, and university presses,
-            from anywhere in the world.
-          </p>
-        </details>
+      <div class="info-grid info-grid-3">
+        {
+          site.offices.map((office) => (
+            <div class="info-card">
+              <h3>{office.region}</h3>
+              {
+                office.address ? (
+                  <>
+                    <p class="who">{office.contact}</p>
+                    <address>
+                      {office.address.map((line, i) => (
+                        <>
+                          {i > 0 && <br />}
+                          {line}
+                        </>
+                      ))}
+                    </address>
+                    {office.phone && <p class="phone">{office.phone}</p>}
+                  </>
+                ) : (
+                  <p class="pending" style="margin-top: 0.75rem;">Delivery address to be announced.</p>
+                )
+              }
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" id="faq">
+    <div class="wrap wrap-narrow">
+      <div class="section-head center">
+        <p class="kicker">Questions</p>
+        <h2>Payment and delivery questions</h2>
+      </div>
+      <Faq items={paymentFaqs} />
+      <div class="hero-actions">
+        <a class="btn btn-outline-navy" href="/faq/">All questions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-navy on-dark cta-band">
+    <div class="wrap">
+      <h2>Ready to enter?</h2>
+      <p>The submission form takes a few minutes.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/submit/">Submit your book</a>
+        <a class="btn btn-outline" href="/contact/">Talk to the awards office</a>
       </div>
     </div>
   </section>

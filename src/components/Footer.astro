@@ -1,0 +1,50 @@
+---
+import { site } from '../data/site';
+import sealOne from '../../brand/logo/qalam-awards-seal-one-colour.svg';
+---
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <img src={sealOne.src} alt="" width="56" height="56" />
+          <span class="brand-name">{site.name}</span>
+        </a>
+        <p>{site.tagline}</p>
+      </div>
+
+      <div>
+        <h2>The award</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/categories/">Categories</a></li>
+          <li><a href="/guidelines/">Guidelines</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/submit/">Submit your book</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Email</h2>
+        <ul>
+          <li><a href={`mailto:${site.emails.general}`}>{site.emails.general}</a></li>
+          <li><a href={`mailto:${site.emails.submissions}`}>{site.emails.submissions}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>WhatsApp</h2>
+        <ul>
+          <li><a href={site.whatsapp.link} rel="noopener">{site.whatsapp.display}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {site.year} {site.name}</span>
+      <span>Submissions close {site.deadlineDisplay}</span>
+    </div>
+  </div>
+</footer>

@@ -62,7 +62,7 @@ import { site } from '../data/site';
                 </div>
                 <div class="field">
                   <label for="f-isbn">ISBN</label>
-                  <input type="text" id="f-isbn" name="isbn" required maxlength="20" inputmode="text" autocomplete="off" pattern="[0-9Xx \-]{10,20}" title="ISBN-10 or ISBN-13" />
+                  <input type="text" id="f-isbn" name="isbn" required maxlength="20" inputmode="text" autocomplete="off" pattern={String.raw`[0-9Xx \-]{10,20}`} title="ISBN-10 or ISBN-13" />
                 </div>
               </div>
               <div class="field">

@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { site } from '../data/site';
+
+const allFaqs = site.faqGroups.flatMap((group) => group.items);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Base title="FAQ" description={`Answers to common questions about ${site.edition}: eligibility, categories, the ${site.feeDisplay} entry fee, payment, and where to send your books.`}>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker" style="color: var(--gold);">FAQ</p>
+      <h1>Frequently asked questions</h1>
+      <p>
+        Everything entrants ask before they submit. If your question is not here,
+        <a href="/contact/">ask the awards office</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="faq-layout">
+        <nav class="faq-index" aria-label="FAQ sections">
+          <p class="kicker" style="margin-bottom: 1rem;">On this page</p>
+          <ul>
+            {site.faqGroups.map((group) => <li><a href={`#${group.slug}`}>{group.title}</a></li>)}
+          </ul>
+        </nav>
+        <div>
+          {
+            site.faqGroups.map((group) => (
+              <div class="faq-group" id={group.slug}>
+                <h2>{group.title}</h2>
+                <Faq items={group.items} />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-navy on-dark cta-band">
+    <div class="wrap">
+      <h2>Still have a question?</h2>
+      <p>Write to the awards office or message us on WhatsApp before you submit.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/submit/">Submit your book</a>
+        <a class="btn btn-outline" href="/contact/">Contact the awards office</a>
+      </div>
+    </div>
+  </section>
+</Base>

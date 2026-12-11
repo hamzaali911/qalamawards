@@ -1,9 +1,11 @@
 ---
 import type { Category } from '../data/site';
+
 interface Props {
   category: Category;
   headingLevel?: 'h2' | 'h3';
 }
+
 const { category, headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
 ---

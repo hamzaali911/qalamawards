@@ -1,0 +1,42 @@
+---
+import { site } from '../data/site';
+---
+
+<div class="fit-grid">
+  <div class="fit-card fit-yes on-dark">
+    <h3>
+      <span class="fit-mark" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg>
+      </span>
+      Enter if…
+    </h3>
+    <ul class="fit-list">
+      {
+        site.fit.yes.map((item) => (
+          <li>
+            <h4>{item.title}</h4>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="fit-card fit-no">
+    <h3>
+      <span class="fit-mark" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </span>
+      It may not be for you if…
+    </h3>
+    <ul class="fit-list">
+      {
+        site.fit.no.map((item) => (
+          <li>
+            <h4>{item.title}</h4>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
