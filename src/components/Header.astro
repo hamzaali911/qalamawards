@@ -2,10 +2,9 @@
 import { site } from '../data/site';
 import sealNavy from '../../brand/logo/qalam-awards-seal-navy.svg';
 
-const nav: { href: string; label: string; featured?: boolean }[] = [
+const nav: { href: string; label: string }[] = [
   { href: '/about/', label: 'About' },
   { href: '/categories/', label: 'Categories' },
-  { href: '/muslim-book-awards/', label: 'Muslim Book Awards', featured: true },
   { href: '/guidelines/', label: 'Guidelines' },
   { href: '/faq/', label: 'FAQ' },
   { href: '/contact/', label: 'Contact' },
@@ -27,7 +26,6 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
             <li>
               <a
                 href={item.href}
-                class={item.featured ? 'nav-featured' : undefined}
                 aria-current={path === item.href ? 'page' : undefined}
               >
                 {item.label}

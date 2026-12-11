@@ -3,13 +3,11 @@ import Base from '../layouts/Base.astro';
 import Deadline from '../components/Deadline.astro';
 import Faq from '../components/Faq.astro';
 import FitCards from '../components/FitCards.astro';
-import MuslimAwardsBand from '../components/MuslimAwardsBand.astro';
 import Ticker from '../components/Ticker.astro';
 import { site } from '../data/site';
 import sealNavy from '../../brand/logo/qalam-awards-seal-navy.svg';
 
-const mba = site.muslimBookAwards;
-const generalCount = site.generalGroups.reduce((sum, group) => sum + group.categories.length, 0);
+const [feeWhole, feeDecimals] = site.feeDisplay.split('.');
 const stampText = `${site.edition} ✦ Open for submissions ✦ ${site.tagline} ✦ `;
 ---
 
@@ -120,17 +118,17 @@ const stampText = `${site.edition} ✦ Open for submissions ✦ ${site.tagline} 
         <p class="kicker">Categories</p>
         <h2>{site.categories.length} categories, <span class="mark">one standard</span></h2>
         <p>
-          {generalCount} general categories, from literary fiction to pop-up books, and
-          {mba.categories.length} more in the Muslim Book Awards. A book may be entered in more than
-          one category; the {site.feeDisplay} fee is charged separately for each.
+          From literary fiction to pop-up books, in {site.categoryGroups.length} groups. A book may
+          be entered in more than one category; the {site.feeDisplay} fee is charged separately
+          for each.
         </p>
       </div>
       <div class="toc">
         {
           site.categoryGroups.map((group) => (
             <a
-              class:list={['toc-row', { 'is-featured': group.page }]}
-              href={group.page ?? `/categories/#${group.slug}`}
+              class="toc-row"
+              href={`/categories/#${group.slug}`}
             >
               <span class="toc-title">{group.title}</span>
               <span class="toc-count" aria-hidden="true">{String(group.categories.length).padStart(2, '0')}</span>
@@ -148,8 +146,6 @@ const stampText = `${site.edition} ✦ Open for submissions ✦ ${site.tagline} 
       </div>
     </div>
   </section>
-
-  <MuslimAwardsBand />
 
   <section class="section section-paper">
     <div class="wrap">
@@ -193,7 +189,10 @@ const stampText = `${site.edition} ✦ Open for submissions ✦ ${site.tagline} 
     <div class="wrap">
       <div class="fee-band">
         <div>
-          <div class="fee-amount">{site.feeDisplay}</div>
+          <div class="fee-amount">
+            <span class="visually-hidden">{site.feeDisplay}</span>
+            <span aria-hidden="true">{feeWhole}{feeDecimals && <span class="fee-cents">.{feeDecimals}</span>}</span>
+          </div>
           <span class="fee-unit">per category, charged separately</span>
         </div>
         <div>

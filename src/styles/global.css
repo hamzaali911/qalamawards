@@ -424,17 +424,6 @@ strong {
   border-bottom-color: var(--ink);
 }
 
-.site-nav a.nav-featured {
-  padding-inline: 0.45rem;
-  background: var(--gold);
-  border-bottom-color: var(--gold);
-}
-
-.site-nav a.nav-featured:hover,
-.site-nav a.nav-featured[aria-current='page'] {
-  border-bottom-color: var(--ink);
-}
-
 .site-nav a.btn {
   padding: 0.7rem 1rem 0.65rem;
   border: var(--line);
@@ -946,22 +935,6 @@ main > * + * {
   color: var(--mist);
 }
 
-.toc-row.is-featured {
-  background: var(--gold);
-}
-
-.toc-row.is-featured:hover {
-  background: var(--ink);
-}
-
-.toc-row.is-featured .toc-sample {
-  color: var(--ink);
-}
-
-.toc-row.is-featured:hover .toc-sample {
-  color: var(--mist);
-}
-
 /* ---------- categories page ---------- */
 
 .cat-jump {
@@ -997,14 +970,6 @@ main > * + * {
   color: var(--ink);
 }
 
-.cat-jump a.is-featured {
-  color: var(--gold);
-}
-
-.cat-jump a.is-featured:hover {
-  color: var(--ink);
-}
-
 .cat-group + .cat-group {
   margin-top: clamp(3.5rem, 8vw, 6rem);
 }
@@ -1024,12 +989,6 @@ main > * + * {
   font-size: 1.1875rem;
   font-weight: 500;
   color: var(--slate);
-}
-
-.cat-group-head p a {
-  margin-left: 0.5rem;
-  color: var(--ink);
-  white-space: nowrap;
 }
 
 .cat-grid {
@@ -1086,156 +1045,6 @@ main > * + * {
 
 @media (max-width: 34rem) {
   .cat-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ---------- Muslim Book Awards ---------- */
-
-.star-mark {
-  color: var(--gold);
-}
-
-.mba-band {
-  position: relative;
-  overflow: hidden;
-  background: var(--ink);
-  color: var(--paper);
-  padding-block: var(--section);
-}
-
-.mba-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(2.5rem, 6vw, 5rem);
-  align-items: end;
-}
-
-.mba-band .star-mark {
-  width: clamp(4rem, 8vw, 6.5rem);
-  height: auto;
-  margin-bottom: 1.75rem;
-}
-
-.mba-band h2 {
-  margin-top: 1.25rem;
-  font-size: clamp(3.25rem, 10.5vw, 9.5rem);
-  line-height: 0.84;
-  letter-spacing: -0.05em;
-  color: var(--gold);
-}
-
-.mba-epigraph {
-  margin-top: 2rem;
-  padding-left: 1.25rem;
-  border-left: 8px solid var(--red);
-}
-
-.mba-epigraph p {
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
-  font-weight: 600;
-  font-variation-settings: 'SOFT' 0, 'WONK' 1;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.mba-epigraph cite {
-  display: block;
-  margin-top: 0.7rem;
-  font-style: normal;
-  font-stretch: 125%;
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
-.mba-epigraph.center {
-  text-align: left;
-}
-
-.mba-intro {
-  max-width: 40rem;
-  margin-top: 1.75rem;
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-  color: var(--mist);
-}
-
-.mba-panel {
-  border: 3px solid var(--gold);
-  padding: clamp(1.25rem, 3vw, 2rem);
-}
-
-.mba-panel ul {
-  margin-top: 1rem;
-}
-
-.mba-panel li {
-  padding-block: 0.6rem;
-  border-top: 1px solid var(--rule-dark);
-  font-family: var(--display);
-  font-size: clamp(1.25rem, 2vw, 1.625rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-}
-
-.mba-more {
-  padding-top: 0.8rem;
-  border-top: 1px solid var(--rule-dark);
-  font-weight: 700;
-  color: var(--gold);
-}
-
-.mba-hero {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.mba-hero .star-mark {
-  width: clamp(4.5rem, 9vw, 7rem);
-  height: auto;
-  margin-bottom: 1.75rem;
-}
-
-.mba-hero h1 {
-  margin-top: 1.25rem;
-  font-size: clamp(3.25rem, 12.5vw, 12rem);
-  line-height: 0.82;
-  color: var(--gold);
-}
-
-.mba-hero .rule {
-  margin-top: 2rem;
-}
-
-.mba-hero .hero-lede {
-  margin-top: 1.75rem;
-  color: var(--mist);
-}
-
-.mba-hero .hero-actions {
-  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
-}
-
-.mba-hero .hero-meta {
-  background: var(--ink);
-  border-top-color: var(--paper);
-}
-
-.mba-hero .hero-meta div {
-  border-color: var(--paper);
-}
-
-.mba-hero .hero-meta dt {
-  color: var(--gold);
-}
-
-@media (max-width: 56rem) {
-  .mba-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1404,12 +1213,22 @@ main > * + * {
 
 .fee-amount {
   font-family: var(--display);
-  font-size: clamp(7.5rem, 27vw, 24rem);
+  font-size: clamp(7rem, 22vw, 18rem);
   font-weight: 900;
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
   line-height: 0.72;
   letter-spacing: -0.06em;
+  white-space: nowrap;
   color: var(--paper);
+}
+
+/* Cents set small and raised, like a price tag. */
+.fee-cents {
+  display: inline-block;
+  font-size: 0.42em;
+  letter-spacing: -0.03em;
+  vertical-align: top;
+  transform: translateY(0.02em);
 }
 
 .fee-unit {
@@ -1989,11 +1808,11 @@ main > * + * {
 .fee-summary .fee-total {
   margin-top: 0.75rem;
   font-family: var(--display);
-  font-size: clamp(4.5rem, 8vw, 6.5rem);
+  font-size: clamp(3rem, 5vw, 3.75rem);
   font-weight: 900;
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
-  line-height: 0.8;
-  letter-spacing: -0.05em;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
   color: var(--gold);
 }
 
