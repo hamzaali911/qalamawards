@@ -4,48 +4,69 @@ import Deadline from '../components/Deadline.astro';
 import Faq from '../components/Faq.astro';
 import FitCards from '../components/FitCards.astro';
 import MuslimAwardsBand from '../components/MuslimAwardsBand.astro';
+import Ticker from '../components/Ticker.astro';
 import { site } from '../data/site';
+import sealNavy from '../../brand/logo/qalam-awards-seal-navy.svg';
 
 const mba = site.muslimBookAwards;
 const generalCount = site.generalGroups.reduce((sum, group) => sum + group.categories.length, 0);
-import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
+const stampText = `${site.edition} ✦ Open for submissions ✦ ${site.tagline} ✦ `;
 ---
 
 <Base>
-  <section class="hero on-dark">
+  <section class="hero">
     <div class="wrap">
-      <img class="hero-seal" src={sealGold.src} alt="Qalam Awards seal: a pen nib inside a laurel wreath" width="168" height="168" />
-      <p class="kicker">{site.year} · Open for submissions</p>
-      <h1>{site.name}</h1>
-      <hr class="rule center" />
-      <p class="hero-tagline">{site.tagline}</p>
-      <p class="hero-lede">{site.intro}</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="/submit/">Submit your book</a>
-        <a class="btn btn-outline" href="/guidelines/">Read the guidelines</a>
-      </div>
-      <p class="hero-flag">
-        <a href="/muslim-book-awards/">
-          <span>Now including</span> the Muslim Book Awards · {mba.categories.length} categories
-          <span aria-hidden="true">→</span>
-        </a>
+      <span class="hero-word" lang="ar" dir="rtl" aria-hidden="true">قلم</span>
+      <p class="hero-tags">
+        <span class="kicker">{site.edition}</span>
+        <span class="kicker tag-red">Open for submissions</span>
       </p>
-      <dl class="hero-meta">
+      <h1>
+        <span class="visually-hidden">{site.name}: </span>
+        <span>Books</span>
+        <span>worth</span>
+        <span class="mark">the ink.</span>
+      </h1>
+      <div class="hero-foot">
         <div>
-          <dt>Deadline</dt>
-          <dd>{site.deadlineDisplay}</dd>
+          <p class="hero-lede">{site.intro}</p>
+          <div class="hero-actions">
+            <a class="btn btn-navy" href="/submit/">Submit your book</a>
+            <a class="btn btn-outline-navy" href="/guidelines/">Read the guidelines</a>
+          </div>
         </div>
-        <div>
-          <dt>Entry fee</dt>
-          <dd>{site.feeDisplay} per category</dd>
+        <div class="stamp">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <path id="stamp-circle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" />
+            </defs>
+            <text><textPath href="#stamp-circle" textLength="508">{stampText}</textPath></text>
+          </svg>
+          <img src={sealNavy.src} alt="Qalam Awards seal: a pen nib inside a laurel wreath" width="116" height="116" />
         </div>
-        <div>
-          <dt>Time remaining</dt>
-          <dd><Deadline /></dd>
-        </div>
-      </dl>
+      </div>
     </div>
+    <dl class="hero-meta">
+      <div>
+        <dt>Deadline</dt>
+        <dd>{site.deadlineDisplay.replace(` ${site.year}`, '')}</dd>
+      </div>
+      <div>
+        <dt>Entry fee, per category</dt>
+        <dd>{site.feeDisplay}</dd>
+      </div>
+      <div>
+        <dt>Categories</dt>
+        <dd>{site.categories.length}</dd>
+      </div>
+      <div class="is-hot">
+        <dt>Time remaining</dt>
+        <dd><Deadline /></dd>
+      </div>
+    </dl>
   </section>
+
+  <Ticker />
 
   <section class="section section-paper">
     <div class="wrap">
@@ -62,22 +83,20 @@ import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
     </div>
   </section>
 
-  <section class="section section-navy on-dark pull-band">
+  <section class="section pull-band">
     <div class="wrap">
       <blockquote>{site.story.pull}</blockquote>
-      <p>
-        If you have written or published one of them, this award was made for you.
-      </p>
+      <p>If you have written or published one of them, this award was made for you.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="/submit/">Submit your book</a>
-        <a class="btn btn-outline" href="/about/">Read our story</a>
+        <a class="btn btn-navy" href="/submit/">Submit your book</a>
+        <a class="btn btn-outline-navy" href="/about/">Read our story</a>
       </div>
     </div>
   </section>
 
   <section class="section section-parchment">
     <div class="wrap">
-      <div class="section-head center">
+      <div class="section-head">
         <p class="kicker">What recognition does</p>
         <h2>Why an award is good for a book</h2>
         <p>An award cannot write a book. It can change what happens to it afterwards.</p>
@@ -97,30 +116,35 @@ import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head center">
+      <div class="section-head">
         <p class="kicker">Categories</p>
-        <h2>{site.categories.length} categories, one standard</h2>
+        <h2>{site.categories.length} categories, <span class="mark">one standard</span></h2>
         <p>
           {generalCount} general categories, from literary fiction to pop-up books, and
           {mba.categories.length} more in the Muslim Book Awards. A book may be entered in more than
           one category; the {site.feeDisplay} fee is charged separately for each.
         </p>
       </div>
-      <ul class="group-grid">
+      <div class="toc">
         {
-          site.generalGroups.map((group) => (
-            <li>
-              <a class="group-card" href={`/categories/#${group.slug}`}>
-                <span class="group-count">{group.categories.length} categories</span>
-                <h3>{group.title}</h3>
-                <p>{group.categories.slice(0, 5).map((category) => category.name).join(' · ')}{group.categories.length > 5 ? ' · and more' : ''}</p>
-              </a>
-            </li>
+          site.categoryGroups.map((group) => (
+            <a
+              class:list={['toc-row', { 'is-featured': group.page }]}
+              href={group.page ?? `/categories/#${group.slug}`}
+            >
+              <span class="toc-title">{group.title}</span>
+              <span class="toc-count" aria-hidden="true">{String(group.categories.length).padStart(2, '0')}</span>
+              <span class="toc-sample">
+                <span class="visually-hidden">{group.categories.length} categories: </span>
+                {group.categories.slice(0, 4).map((category) => category.name).join(' · ')}
+                {group.categories.length > 4 ? ' · and more' : ''}
+              </span>
+            </a>
           ))
         }
-      </ul>
+      </div>
       <div class="hero-actions">
-        <a class="btn btn-outline-navy" href="/categories/">See all {site.categories.length} categories</a>
+        <a class="btn btn-gold" href="/categories/">See all {site.categories.length} categories</a>
       </div>
     </div>
   </section>
@@ -129,7 +153,7 @@ import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
 
   <section class="section section-paper">
     <div class="wrap">
-      <div class="section-head center">
+      <div class="section-head">
         <p class="kicker">Who it is for</p>
         <h2>Is the Qalam Award right for your book?</h2>
         <p>An honest answer saves everyone time. Here is who the award suits, and who it does not.</p>
@@ -140,11 +164,11 @@ import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
 
   <section class="section section-parchment">
     <div class="wrap">
-      <div class="section-head center">
+      <div class="section-head">
         <p class="kicker">How to enter</p>
         <h2>Four steps from form to shelf</h2>
       </div>
-      <ol class="steps on-light">
+      <ol class="steps">
         <li>
           <h3>Choose your categories</h3>
           <p>Decide which of the {site.categories.length} categories your book belongs in. Each one is judged and charged separately.</p>
@@ -165,16 +189,16 @@ import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
     </div>
   </section>
 
-  <section class="section section-navy on-dark">
+  <section class="section fee-block">
     <div class="wrap">
       <div class="fee-band">
         <div>
           <div class="fee-amount">{site.feeDisplay}</div>
-          <span class="fee-unit">per category</span>
+          <span class="fee-unit">per category, charged separately</span>
         </div>
         <div>
-          <h2 style="font-size: clamp(1.75rem, 3.5vw, 2.25rem);">Open to the independent press, worldwide</h2>
-          <ul class="check-list" style="margin-top: 1.25rem; color: var(--mist);">
+          <h2>Open to the independent press, worldwide</h2>
+          <ul class="check-list">
             <li>Independent publishers, small presses, and university presses</li>
             <li>Self-published authors</li>
             <li>Entries accepted from any country</li>
@@ -186,19 +210,16 @@ import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
 
   <section class="section section-paper">
     <div class="wrap">
-      <div class="section-head center">
-        <p class="kicker">Our supporters</p>
-        <h2>Supporters</h2>
-      </div>
+      <p class="kicker">Our supporters</p>
       <ul class="supporters">
         {site.supporters.map((name) => <li>{name}</li>)}
       </ul>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap wrap-narrow">
-      <div class="section-head center">
+  <section class="section section-parchment">
+    <div class="wrap">
+      <div class="section-head">
         <p class="kicker">Questions</p>
         <h2>Before you submit</h2>
       </div>
@@ -211,7 +232,7 @@ import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
 
   <section class="section section-navy on-dark cta-band">
     <div class="wrap">
-      <h2>Is your book worth the ink?</h2>
+      <h2>Is your book <span class="mark">worth the ink?</span></h2>
       <p>Complete the submission form before {site.deadlineDisplay}.</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="/submit/">Submit your book</a>

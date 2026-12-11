@@ -1,0 +1,26 @@
+---
+import { site } from '../data/site';
+
+const items = [
+  `Submissions close ${site.deadlineDisplay}`,
+  `${site.feeDisplay} per category`,
+  `${site.categories.length} categories`,
+  'Open worldwide',
+  'Independent publishers',
+  'Self-published authors',
+  'Small presses',
+  'University presses',
+  `Muslim Book Awards · ${site.muslimBookAwards.categories.length} categories`,
+];
+---
+
+<div class="ticker">
+  <div class="ticker-track">
+    <ul>
+      {items.map((item) => <li>{item}</li>)}
+    </ul>
+    <ul aria-hidden="true">
+      {items.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+</div>

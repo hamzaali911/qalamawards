@@ -1,6 +1,6 @@
 ---
 import { site } from '../data/site';
-import sealGold from '../../brand/logo/qalam-awards-seal-gold.svg';
+import sealNavy from '../../brand/logo/qalam-awards-seal-navy.svg';
 
 const nav: { href: string; label: string; featured?: boolean }[] = [
   { href: '/about/', label: 'About' },
@@ -14,10 +14,10 @@ const nav: { href: string; label: string; featured?: boolean }[] = [
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
-<header class="site-header on-dark">
+<header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label={`${site.name} home`}>
-      <img src={sealGold.src} alt="" width="44" height="44" />
+      <img src={sealNavy.src} alt="" width="46" height="46" />
       <span class="brand-name">{site.name}</span>
     </a>
     <nav class="site-nav" aria-label="Main">

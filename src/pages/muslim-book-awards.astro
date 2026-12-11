@@ -26,25 +26,25 @@ const faqs = site.faqGroups.find((group) => group.slug === 'muslim-book-awards')
         <a class="btn btn-gold" href="/submit/#cg-muslim-book-awards">Submit your book</a>
         <a class="btn btn-outline" href="#categories">See the categories</a>
       </div>
-      <dl class="hero-meta">
+    </div>
+    <dl class="hero-meta">
         <div>
           <dt>Categories</dt>
           <dd>{mba.categories.length}</dd>
         </div>
         <div>
-          <dt>Entry fee</dt>
-          <dd>{site.feeDisplay} per category</dd>
+          <dt>Entry fee, per category</dt>
+          <dd>{site.feeDisplay}</dd>
         </div>
         <div>
           <dt>Deadline</dt>
-          <dd>{site.deadlineDisplay}</dd>
+          <dd>{site.deadlineDisplay.replace(` ${site.year}`, '')}</dd>
         </div>
         <div>
           <dt>Time remaining</dt>
           <dd><Deadline /></dd>
         </div>
-      </dl>
-    </div>
+    </dl>
   </section>
 
   <section class="section section-paper">
@@ -101,7 +101,7 @@ const faqs = site.faqGroups.find((group) => group.slug === 'muslim-book-awards')
     </div>
   </section>
 
-  <section class="section section-paper" style="padding-top: 0;">
+  <section class="section section-paper">
     <div class="wrap wrap-narrow">
       <div class="section-head center">
         <p class="kicker">Questions</p>
