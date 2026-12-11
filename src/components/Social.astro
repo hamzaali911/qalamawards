@@ -1,0 +1,43 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  /** Show the channel name beside each icon. */
+  labels?: boolean;
+}
+
+const { labels = false } = Astro.props;
+---
+
+{
+  site.social.length > 0 && (
+    <ul class:list={['social', { 'social-labelled': labels }]}>
+      {site.social.map((channel) => (
+        <li>
+          <a href={channel.url} target="_blank" rel="noopener" aria-label={labels ? undefined : `${site.name} on ${channel.name}`}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              {channel.icon === 'linkedin' && (
+                <g fill="currentColor">
+                  <circle cx="6.5" cy="6.4" r="1.7" />
+                  <rect x="5" y="9.5" width="3" height="9.5" />
+                  <path d="M10.5 9.5h2.9v1.3c.5-.9 1.6-1.6 3.1-1.6 2.6 0 3.5 1.7 3.5 4.3V19h-3v-4.9c0-1.2-.4-2-1.5-2s-1.9.8-1.9 2.1V19h-3.1z" />
+                </g>
+              )}
+              {channel.icon === 'instagram' && (
+                <g fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+                </g>
+              )}
+              {channel.icon === 'facebook' && (
+                <path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z" />
+              )}
+            </svg>
+            {labels && <span>{channel.name}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

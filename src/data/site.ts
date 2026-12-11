@@ -71,6 +71,15 @@ export const site = {
   },
 
   /**
+   * Social channels, shown in the footer and on the contact page.
+   * Facebook is left out until the organiser supplies the page address.
+   */
+  social: [
+    { name: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/company/145586584/' },
+    { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/qalamawards' },
+  ] as { name: string; icon: 'linkedin' | 'instagram' | 'facebook'; url: string }[],
+
+  /**
    * Optional URL that accepts a JSON POST of the entry form.
    * Leave empty to have the form prepare an email to the submissions address instead.
    */

@@ -1989,3 +1989,62 @@ a.cat-card:hover {
     width: 100%;
   }
 }
+
+/* ---------- social channels ---------- */
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.site-footer .social li + li {
+  margin-top: 0;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--rule-gold);
+  border-radius: 50%;
+  color: var(--gold);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.social a:hover,
+.site-footer .social a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.social-labelled a {
+  padding-inline: 1.1rem;
+  border-radius: 999px;
+  border-color: var(--rule-light);
+  color: var(--navy);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.social-labelled a svg {
+  color: var(--gold-ink);
+}
+
+.social-labelled a:hover svg {
+  color: var(--navy);
+}
+
+.follow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 2.5rem;
+}
