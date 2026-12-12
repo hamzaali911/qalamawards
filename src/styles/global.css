@@ -36,7 +36,7 @@
   --wrap: 82rem;
   --wrap-narrow: 54rem;
   --gutter: clamp(1.1rem, 4vw, 3rem);
-  --section: clamp(4rem, 10vw, 8rem);
+  --section: clamp(3.25rem, 7vw, 5.5rem);
 }
 
 *,
@@ -486,7 +486,7 @@ main > * + * {
 }
 
 .section-head h2 {
-  font-size: clamp(2.75rem, 8vw, 6.5rem);
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
   margin-top: 1.25rem;
 }
 
@@ -506,7 +506,7 @@ main > * + * {
 .hero {
   position: relative;
   overflow: hidden;
-  padding-top: clamp(2rem, 5vw, 4rem);
+  padding-top: clamp(1.5rem, 3.5vw, 3rem);
 }
 
 .hero .wrap {
@@ -519,7 +519,7 @@ main > * + * {
   right: -0.04em;
   z-index: 0;
   font-family: var(--arabic);
-  font-size: clamp(11rem, 40vw, 38rem);
+  font-size: clamp(10rem, min(30vw, 48vh), 25rem);
   font-weight: 700;
   line-height: 1;
   color: var(--gold);
@@ -543,8 +543,8 @@ main > * + * {
 .hero h1 {
   position: relative;
   z-index: 1;
-  margin-top: clamp(1.5rem, 4vw, 3rem);
-  font-size: clamp(4.75rem, 16.5vw, 16.5rem);
+  margin-top: clamp(1.25rem, 2.6vw, 2.25rem);
+  font-size: clamp(4.25rem, min(11.5vw, 16vh), 10.5rem);
   line-height: 0.8;
   letter-spacing: -0.05em;
 }
@@ -564,8 +564,8 @@ main > * + * {
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 2rem clamp(2rem, 6vw, 5rem);
   align-items: end;
-  margin-top: clamp(2.5rem, 6vw, 4.5rem);
-  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  margin-top: clamp(1.75rem, 3.6vw, 3rem);
+  padding-bottom: clamp(2rem, 4vw, 3.25rem);
 }
 
 .hero-lede {
@@ -582,7 +582,7 @@ main > * + * {
 /* Rotating stamp around the seal */
 .stamp {
   position: relative;
-  width: clamp(8.5rem, 15vw, 12.5rem);
+  width: clamp(7.5rem, 11vw, 10rem);
   aspect-ratio: 1;
   flex: none;
 }
@@ -645,11 +645,12 @@ main > * + * {
 .hero-meta dd {
   margin-top: 0.4rem;
   font-family: var(--display);
-  font-size: clamp(1.625rem, 3.6vw, 3.25rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
   font-weight: 900;
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
   line-height: 1;
   letter-spacing: -0.03em;
+  word-spacing: 0.08em;
 }
 
 .hero-meta .is-hot {
@@ -739,7 +740,7 @@ main > * + * {
 
 .page-head h1 {
   margin-top: 1.25rem;
-  font-size: clamp(3.5rem, 10.5vw, 9rem);
+  font-size: clamp(2.75rem, 6.2vw, 6rem);
   line-height: 0.86;
   letter-spacing: -0.045em;
 }
@@ -770,7 +771,7 @@ main > * + * {
 .story-head h2 {
   max-width: 14ch;
   margin-top: 1.25rem;
-  font-size: clamp(3rem, 10vw, 9rem);
+  font-size: clamp(2.5rem, 5.6vw, 5.25rem);
   line-height: 0.86;
   letter-spacing: -0.045em;
 }
@@ -818,13 +819,14 @@ main > * + * {
 }
 
 .pull-band blockquote {
-  max-width: 20ch;
+  max-width: 22ch;
   font-family: var(--display);
-  font-size: clamp(2.75rem, 9vw, 8.5rem);
+  font-size: clamp(2.25rem, 5.2vw, 5rem);
   font-weight: 900;
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
-  line-height: 0.88;
-  letter-spacing: -0.045em;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  word-spacing: 0.08em;
   text-wrap: balance;
 }
 
@@ -845,7 +847,7 @@ main > * + * {
 .benefit {
   counter-increment: benefit;
   display: grid;
-  grid-template-columns: clamp(4.5rem, 12vw, 11rem) minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: clamp(4.5rem, 9vw, 8rem) minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 0.75rem clamp(1.25rem, 4vw, 3.5rem);
   align-items: start;
   padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
@@ -856,7 +858,7 @@ main > * + * {
   content: counter(benefit, decimal-leading-zero);
   font-family: var(--numeral);
   font-stretch: 125%;
-  font-size: clamp(2.125rem, 5.6vw, 4.75rem);
+  font-size: clamp(2rem, 4vw, 3.5rem);
   font-weight: 900;
   line-height: 0.85;
   letter-spacing: -0.02em;
@@ -864,7 +866,7 @@ main > * + * {
 }
 
 .benefit h3 {
-  font-size: clamp(1.875rem, 4vw, 3.5rem);
+  font-size: clamp(1.625rem, 2.8vw, 2.5rem);
 }
 
 .benefit p {
@@ -906,11 +908,12 @@ main > * + * {
 
 .toc-title {
   font-family: var(--display);
-  font-size: clamp(2rem, 6.2vw, 5.5rem);
+  font-size: clamp(1.75rem, 3.8vw, 3.5rem);
   font-weight: 900;
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
   line-height: 0.92;
   letter-spacing: -0.04em;
+  word-spacing: 0.08em;
 }
 
 .toc-count {
@@ -919,7 +922,7 @@ main > * + * {
   align-self: center;
   font-family: var(--numeral);
   font-stretch: 125%;
-  font-size: clamp(2rem, 6vw, 5rem);
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.02em;
@@ -985,7 +988,7 @@ main > * + * {
 }
 
 .cat-group-head h2 {
-  font-size: clamp(2.75rem, 8.5vw, 7rem);
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
   line-height: 0.88;
   letter-spacing: -0.045em;
 }
@@ -1082,7 +1085,7 @@ main > * + * {
   align-items: center;
   gap: 1rem;
   min-height: 1.8em;
-  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  font-size: clamp(1.875rem, 3.2vw, 3rem);
   line-height: 0.9;
 }
 
@@ -1168,7 +1171,7 @@ main > * + * {
   margin-bottom: 1rem;
   font-family: var(--numeral);
   font-stretch: 125%;
-  font-size: clamp(4.5rem, 9vw, 8rem);
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.02em;
@@ -1213,7 +1216,7 @@ main > * + * {
 .prize-amount {
   margin-top: 1.5rem;
   font-family: var(--display);
-  font-size: clamp(6rem, 30vw, 25rem);
+  font-size: clamp(5.5rem, 17vw, 14rem);
   font-weight: 900;
   font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 144;
   line-height: 0.8;
@@ -1224,7 +1227,7 @@ main > * + * {
 
 .prize-block h2 {
   margin-top: clamp(2rem, 5vw, 4rem);
-  font-size: clamp(2.25rem, 5.5vw, 4.75rem);
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
 }
 
 .prize-list {
@@ -1257,7 +1260,7 @@ main > * + * {
 }
 
 .prize-list h3 {
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-size: clamp(1.625rem, 2.4vw, 2.25rem);
 }
 
 .prize-list p {
@@ -1313,7 +1316,7 @@ main > * + * {
 
 .fee-amount {
   font-family: var(--display);
-  font-size: clamp(7rem, 22vw, 18rem);
+  font-size: clamp(5.5rem, 15vw, 12rem);
   font-weight: 900;
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
   line-height: 0.72;
@@ -1345,7 +1348,7 @@ main > * + * {
 }
 
 .fee-band h2 {
-  font-size: clamp(2rem, 4.6vw, 4rem);
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
 }
 
 .fee-band .check-list {
@@ -1427,7 +1430,7 @@ main > * + * {
 }
 
 .prose h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
 
@@ -1481,7 +1484,7 @@ main > * + * {
 .card h3,
 .info-card h3 {
   margin-top: 0.9rem;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(1.625rem, 2.4vw, 2.125rem);
 }
 
 .info-card h3 {
@@ -1544,7 +1547,7 @@ main > * + * {
   gap: 1.5rem;
   padding: 1.15rem 0;
   font-family: var(--display);
-  font-size: clamp(1.375rem, 2.6vw, 2.125rem);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
   font-weight: 800;
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
   line-height: 1.05;
@@ -1615,7 +1618,7 @@ main > * + * {
 
 .faq-group h2 {
   margin-bottom: 1.5rem;
-  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
 }
 
 @media (max-width: 52rem) {
@@ -1639,7 +1642,7 @@ main > * + * {
 
 .cta-band h2 {
   max-width: 14ch;
-  font-size: clamp(3.25rem, 11vw, 10rem);
+  font-size: clamp(2.75rem, 6.2vw, 6rem);
   line-height: 0.84;
   letter-spacing: -0.05em;
 }
@@ -1677,7 +1680,7 @@ main > * + * {
   padding: 0;
   margin-bottom: 1.25rem;
   font-family: var(--display);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2rem, 3.6vw, 3rem);
   font-weight: 900;
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
   line-height: 0.9;
@@ -1917,7 +1920,7 @@ main > * + * {
 
 .confirm h2 {
   margin-top: 1.25rem;
-  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-size: clamp(2rem, 3.6vw, 3rem);
 }
 
 .confirm-ref {
@@ -2119,7 +2122,7 @@ main > * + * {
 .footer-brand > p {
   max-width: 14ch;
   font-family: var(--display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(1.625rem, 2.4vw, 2.125rem);
   font-weight: 900;
   font-variation-settings: 'SOFT' 0, 'WONK' 1;
   line-height: 0.95;
@@ -2169,7 +2172,7 @@ main > * + * {
 .footer-word {
   margin-top: clamp(1rem, 3vw, 2rem);
   font-family: var(--display);
-  font-size: 16.8vw;
+  font-size: min(16.8vw, 13rem);
   font-weight: 900;
   font-variation-settings: 'SOFT' 0, 'WONK' 1, 'opsz' 144;
   line-height: 0.8;
@@ -2200,7 +2203,7 @@ main > * + * {
 /* ---------- 404 ---------- */
 
 .not-found h1 {
-  font-size: clamp(6rem, 28vw, 24rem);
+  font-size: clamp(5rem, 17vw, 13rem);
   line-height: 0.76;
   letter-spacing: -0.06em;
   color: var(--red);
@@ -2208,7 +2211,7 @@ main > * + * {
 
 .not-found h2 {
   margin-top: 1.5rem;
-  font-size: clamp(2.25rem, 6vw, 5rem);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
 }
 
 .not-found p {
