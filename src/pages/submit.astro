@@ -299,9 +299,8 @@ import { site } from '../data/site';
         JSON.parse(form.dataset.offices ?? '[]');
       const region = regionFor(country);
       const office = offices.find((item) => item.region === region);
-      const place = (name: string) => (/^United /.test(name) ? `the ${name}` : name);
       if (office) {
-        confirmDelivery.textContent = `Deliver copies of the book to the ${place(office.region)} office:`;
+        confirmDelivery.textContent = `Deliver copies of the book to the ${office.region} office:`;
         const who = [office.contact, ...office.address, office.phone];
         confirmAddress.replaceChildren(
           ...who.flatMap((line, index) => (index === 0 ? [line] : [document.createElement('br'), line])),
