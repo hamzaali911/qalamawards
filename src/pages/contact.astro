@@ -45,20 +45,16 @@ import { site } from '../data/site';
           site.offices.map((office) => (
             <div class="card">
               <p class="kicker">{office.region}</p>
-              {office.contact ? <h3>{office.contact}</h3> : <h3 class="pending">To be announced</h3>}
-              {office.phone && <p class="card-line">{office.phone}</p>}
-              {
-                office.address && (
-                  <address>
-                    {office.address.map((line, index) => (
-                      <>
-                        {index > 0 && <br />}
-                        {line}
-                      </>
-                    ))}
-                  </address>
-                )
-              }
+              <h3>{office.contact}</h3>
+              <p class="card-line">{office.phone}</p>
+              <address>
+                {office.address.map((line, index) => (
+                  <>
+                    {index > 0 && <br />}
+                    {line}
+                  </>
+                ))}
+              </address>
             </div>
           ))
         }

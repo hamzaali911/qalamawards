@@ -60,7 +60,7 @@ const paymentFaqs = site.faqGroups.find((group) => group.slug === 'payment-and-d
             </>
           ))
         }
-        <dt>Winners announced</dt>
+        <dt>Results announced</dt>
         <dd>{site.resultsDisplay}</dd>
       </dl>
     </div>
@@ -132,14 +132,6 @@ const paymentFaqs = site.faqGroups.find((group) => group.slug === 'payment-and-d
           ))
         }
       </div>
-      {
-        site.payment.pendingRegions.length > 0 && (
-          <p class="pending center" style="margin-top: 1.5rem;">
-            Bank details for {site.payment.pendingRegions.join(' and ')} are yet to be announced.
-            Please <a href="/contact/">contact the awards office</a> if you need them.
-          </p>
-        )
-      }
     </div>
   </section>
 
@@ -150,29 +142,21 @@ const paymentFaqs = site.faqGroups.find((group) => group.slug === 'payment-and-d
         <h2>Where to send your books</h2>
         <p>Mark every parcel with your submission reference.</p>
       </div>
-      <div class="info-grid info-grid-3">
+      <div class="info-grid">
         {
           site.offices.map((office) => (
             <div class="info-card">
               <h3>{office.region}</h3>
-              {
-                office.address ? (
+              <p class="who">{office.contact}</p>
+              <address>
+                {office.address.map((line, i) => (
                   <>
-                    <p class="who">{office.contact}</p>
-                    <address>
-                      {office.address.map((line, i) => (
-                        <>
-                          {i > 0 && <br />}
-                          {line}
-                        </>
-                      ))}
-                    </address>
-                    {office.phone && <p class="phone">{office.phone}</p>}
+                    {i > 0 && <br />}
+                    {line}
                   </>
-                ) : (
-                  <p class="pending" style="margin-top: 0.75rem;">Delivery address to be announced.</p>
-                )
-              }
+                ))}
+              </address>
+              <p class="phone">{office.phone}</p>
             </div>
           ))
         }

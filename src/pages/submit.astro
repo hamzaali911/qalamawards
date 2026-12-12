@@ -114,7 +114,6 @@ import { site } from '../data/site';
                     <option value="">Select…</option>
                     <option>Pakistan</option>
                     <option>United Kingdom</option>
-                    <option>United States</option>
                     <option>Other</option>
                   </select>
                 </div>
@@ -170,11 +169,6 @@ import { site } from '../data/site';
                     </div>
                   ))
                 }
-                <p class="pending" id="confirm-pay-pending" hidden>
-                  Bank details for your region will be announced. Email
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
-                  and we will send them to you.
-                </p>
               </li>
               <li>
                 <h3>Deliver your books</h3>
@@ -296,25 +290,22 @@ import { site } from '../data/site';
     };
 
     const regionFor = (country: string) =>
-      country === 'Pakistan' || country === 'United Kingdom' || country === 'United States'
+      country === 'Pakistan' || country === 'United Kingdom'
         ? country
         : '';
 
     const showDelivery = (country: string) => {
-      const offices: Array<{ region: string; contact: string | null; phone: string | null; address: string[] | null }> =
+      const offices: Array<{ region: string; contact: string; phone: string; address: string[] }> =
         JSON.parse(form.dataset.offices ?? '[]');
       const region = regionFor(country);
       const office = offices.find((item) => item.region === region);
       const place = (name: string) => (/^United /.test(name) ? `the ${name}` : name);
-      if (office?.address) {
+      if (office) {
         confirmDelivery.textContent = `Deliver copies of the book to the ${place(office.region)} office:`;
-        const who = [office.contact, ...office.address, office.phone].filter(Boolean) as string[];
+        const who = [office.contact, ...office.address, office.phone];
         confirmAddress.replaceChildren(
           ...who.flatMap((line, index) => (index === 0 ? [line] : [document.createElement('br'), line])),
         );
-      } else if (region) {
-        confirmDelivery.textContent = `The delivery address for ${place(region)} is still to be announced. Email ${submissionsEmail} before sending books.`;
-        confirmAddress.replaceChildren();
       } else {
         confirmDelivery.textContent = `Email ${submissionsEmail} to confirm the right delivery address for your country.`;
         confirmAddress.replaceChildren();

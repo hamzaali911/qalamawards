@@ -10,11 +10,11 @@ const groupList = `${groupTitles.slice(0, -1).join(', ')}, and ${groupTitles[gro
 
 export interface Office {
   region: string;
-  /** Contact person for deliveries, or null if not yet announced. */
-  contact: string | null;
-  phone: string | null;
-  /** Postal address lines for book deliveries, or null if not yet announced. */
-  address: string[] | null;
+  /** Contact person for deliveries. */
+  contact: string;
+  phone: string;
+  /** Postal address lines for book deliveries. */
+  address: string[];
 }
 
 export interface Pillar {
@@ -47,7 +47,7 @@ export const site = {
   tagline: 'For books worth the ink',
   url: 'https://qalamawards.org',
   description:
-    `Qalam Award 2026 is open to independent publishers, self-published authors, small presses, and university presses worldwide. ${categories.length} categories, a $1,000 prize. Submissions close 25 December 2026; winners announced 5 February 2027.`,
+    `Qalam Award 2026 is open to independent publishers, self-published authors, small presses, and university presses worldwide. ${categories.length} categories, one $1,000 prize. Submissions close 25 December 2026; results announced 5 February 2027.`,
   intro:
     'Open to independent publishers, self-published authors, small presses, and university presses worldwide, the award celebrates the creativity, diversity, and quality shaping today’s publishing landscape.',
 
@@ -61,23 +61,23 @@ export const site = {
   deadline: '2026-12-25',
   deadlineDisplay: '25 December 2026',
 
-  /** When winners are announced. ISO date and display form. */
+  /** When results are announced. ISO date and display form. */
   resultsDate: '2027-02-05',
   resultsDisplay: '5 February 2027',
 
-  /** What the winner receives, as supplied by the organiser. */
+  /** What the winner receives, as supplied by the organiser. One overall prize, not one per category. */
   prize: {
     amount: 1000,
     amountDisplay: '$1,000',
     items: [
-      { title: 'Award money', text: '$1,000, paid in US dollars (USD).' },
+      { title: 'Award money', text: 'One overall prize of $1,000, paid in US dollars (USD). It is a single award across all categories, not one per category.' },
       { title: 'Social recognition', text: 'The winning book and its author are announced and recognised on the Qalam Awards social channels.' },
       { title: 'The award stamp', text: 'The Qalam Award stamp, to display on the cover of the winning book.' },
     ],
   },
 
   /** One address for enquiries and submissions. */
-  email: 'submission@qalamawards.org',
+  email: 'submissions@qalamawards.org',
   whatsapp: {
     display: '+1 307 291 4664',
     link: 'https://wa.me/13072914664',
@@ -117,7 +117,7 @@ export const site = {
     'Self-published books are eligible for submission.',
   ],
 
-  /** Regional offices that receive physical copies. Null fields are not yet announced. */
+  /** Regional offices that receive physical copies. */
   offices: [
     {
       region: 'Pakistan',
@@ -136,15 +136,9 @@ export const site = {
       phone: '+44 7405 425325',
       address: ['1 Felicia Way', 'Grays', 'RM16 4JE', 'Essex, United Kingdom'],
     },
-    {
-      region: 'United States',
-      contact: null,
-      phone: null,
-      address: null,
-    },
   ] satisfies Office[],
 
-  /** Bank-transfer details per region. Null accounts are not yet announced. */
+  /** Bank-transfer details per region. */
   payment: {
     method: 'Bank transfer',
     note: 'Quote your submission reference with the payment.',
@@ -169,7 +163,6 @@ export const site = {
         ],
       },
     ] as { region: string; details: { label: string; value: string; mono?: boolean }[] }[],
-    pendingRegions: ['United States'],
   },
 
   /**
@@ -267,8 +260,8 @@ export const site = {
           featured: true,
         },
         {
-          q: 'Can I enter from outside Pakistan, the United Kingdom and the United States?',
-          a: 'Yes. The award is open worldwide. Those three countries are only where the regional offices that receive books are located.',
+          q: 'Can I enter from outside Pakistan and the United Kingdom?',
+          a: 'Yes. The award is open worldwide. Those two countries are only where the regional offices that receive books are located.',
         },
         {
           q: 'Does my book need an ISBN?',
@@ -340,7 +333,7 @@ export const site = {
         },
         {
           q: 'What happens after I complete the form?',
-          a: 'The form shows your submission reference and your total fee, and prepares an email with your entry to submission@qalamawards.org. After sending it, pay the fee by bank transfer and deliver your books.',
+          a: 'The form shows your submission reference and your total fee, and prepares an email with your entry to submissions@qalamawards.org. After sending it, pay the fee by bank transfer and deliver your books.',
         },
       ],
     },
@@ -350,15 +343,15 @@ export const site = {
       items: [
         {
           q: 'How do I pay the entry fee?',
-          a: 'By bank transfer. Quote your submission reference with the payment. Account details for Pakistan and the United Kingdom are on the guidelines page; United States details are to be announced.',
+          a: 'By bank transfer. Quote your submission reference with the payment. Account details for Pakistan and the United Kingdom are on the guidelines page.',
         },
         {
           q: 'Where do I send my books?',
-          a: 'To one of the regional offices: Lahore in Pakistan, or Grays, Essex in the United Kingdom. The United States address is to be announced. The full addresses are on the guidelines and contact pages.',
+          a: 'To one of the regional offices: Lahore in Pakistan, or Grays, Essex in the United Kingdom. The full addresses are on the guidelines and contact pages.',
         },
         {
           q: 'Which office should I use if I live in another country?',
-          a: 'Ask the awards office before you post. Write to submission@qalamawards.org or message us on WhatsApp and we will tell you which office to use.',
+          a: 'Ask the awards office before you post. Write to submissions@qalamawards.org or message us on WhatsApp and we will tell you which office to use.',
         },
       ],
     },
@@ -372,7 +365,11 @@ export const site = {
           featured: true,
         },
         {
-          q: 'When are the winners announced?',
+          q: 'Is there a prize for each category?',
+          a: 'No. The $1,000 is one overall prize across all categories, not one per category.',
+        },
+        {
+          q: 'When are the results announced?',
           a: 'On 5 February 2027.',
           featured: true,
         },
@@ -386,7 +383,7 @@ export const site = {
         },
         {
           q: 'How do I contact the awards office?',
-          a: 'Email submission@qalamawards.org or message us on WhatsApp on +1 307 291 4664.',
+          a: 'Email submissions@qalamawards.org or message us on WhatsApp on +1 307 291 4664.',
         },
       ],
     },
