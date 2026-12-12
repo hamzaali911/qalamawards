@@ -45,6 +45,27 @@ const paymentFaqs = site.faqGroups.find((group) => group.slug === 'payment-and-d
     </div>
   </section>
 
+  <section class="section" id="prize">
+    <div class="wrap wrap-narrow">
+      <div class="section-head">
+        <p class="kicker">Prize and results</p>
+        <h2>What the winner receives</h2>
+      </div>
+      <dl class="detail-list">
+        {
+          site.prize.items.map((item) => (
+            <>
+              <dt>{item.title}</dt>
+              <dd>{item.text}</dd>
+            </>
+          ))
+        }
+        <dt>Winners announced</dt>
+        <dd>{site.resultsDisplay}</dd>
+      </dl>
+    </div>
+  </section>
+
   <section class="section" id="how-to-enter">
     <div class="wrap">
       <div class="section-head center">

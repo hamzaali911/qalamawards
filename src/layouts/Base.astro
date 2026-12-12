@@ -24,7 +24,7 @@ const orgSchema = {
   name: site.name,
   url: site.url,
   logo: ogImage,
-  email: site.emails.general,
+  email: site.email,
   sameAs: site.social.map((channel) => channel.url),
 };
 const showStickyCta = !Astro.url.pathname.startsWith('/submit');

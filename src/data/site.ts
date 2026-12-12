@@ -47,7 +47,7 @@ export const site = {
   tagline: 'For books worth the ink',
   url: 'https://qalamawards.org',
   description:
-    `Qalam Award 2026 is open to independent publishers, self-published authors, small presses, and university presses worldwide. ${categories.length} categories. Submissions close 25 December 2026.`,
+    `Qalam Award 2026 is open to independent publishers, self-published authors, small presses, and university presses worldwide. ${categories.length} categories, a $1,000 prize. Submissions close 25 December 2026; winners announced 5 February 2027.`,
   intro:
     'Open to independent publishers, self-published authors, small presses, and university presses worldwide, the award celebrates the creativity, diversity, and quality shaping today’s publishing landscape.',
 
@@ -61,10 +61,23 @@ export const site = {
   deadline: '2026-12-25',
   deadlineDisplay: '25 December 2026',
 
-  emails: {
-    general: 'qalamawards@gmail.com',
-    submissions: 'submission@qalamawards.org',
+  /** When winners are announced. ISO date and display form. */
+  resultsDate: '2027-02-05',
+  resultsDisplay: '5 February 2027',
+
+  /** What the winner receives, as supplied by the organiser. */
+  prize: {
+    amount: 1000,
+    amountDisplay: '$1,000',
+    items: [
+      { title: 'Award money', text: '$1,000, paid in US dollars (USD).' },
+      { title: 'Social recognition', text: 'The winning book and its author are announced and recognised on the Qalam Awards social channels.' },
+      { title: 'The award stamp', text: 'The Qalam Award stamp, to display on the cover of the winning book.' },
+    ],
   },
+
+  /** One address for enquiries and submissions. */
+  email: 'submission@qalamawards.org',
   whatsapp: {
     display: '+1 307 291 4664',
     link: 'https://wa.me/13072914664',
@@ -160,14 +173,8 @@ export const site = {
   },
 
   /**
-   * Named as supporters by the organiser. Listed as plain text, without
-   * third-party logos. Publish only with each organisation's agreement.
-   */
-  supporters: ['Barnes & Noble', 'Apple Books', 'Kobo', 'Allaric', 'Bookshop.org'],
-
-  /**
    * Why-the-award-exists narrative. Draft copy written for the organiser:
-   * it makes no claims about prizes, judges or past winners. Review before launch.
+   * it makes no claims about judges or past winners. Review before launch.
    */
   story: {
     kicker: 'Why the Qalam Awards exist',
@@ -241,8 +248,8 @@ export const site = {
   } satisfies { yes: FitItem[]; no: FitItem[] },
 
   /**
-   * FAQ built from the supplied facts. Questions on judging, prizes, results,
-   * refunds and number of copies are left out until the organiser supplies answers.
+   * FAQ built from the supplied facts. Questions on judging, refunds and number
+   * of copies are left out until the organiser supplies answers.
    */
   faqGroups: [
     {
@@ -360,6 +367,16 @@ export const site = {
       title: 'The award',
       items: [
         {
+          q: 'What does the winner receive?',
+          a: 'Award money of $1,000 (USD), recognition on the Qalam Awards social channels, and the Qalam Award stamp to display on the cover of the book.',
+          featured: true,
+        },
+        {
+          q: 'When are the winners announced?',
+          a: 'On 5 February 2027.',
+          featured: true,
+        },
+        {
           q: 'What does Qalam mean?',
           a: 'Qalam is the Arabic and Urdu word for pen. The seal of the award shows a pen nib inside a laurel wreath.',
         },
@@ -369,7 +386,7 @@ export const site = {
         },
         {
           q: 'How do I contact the awards office?',
-          a: 'Email qalamawards@gmail.com for general enquiries or submission@qalamawards.org about an entry, or message us on WhatsApp on +1 307 291 4664.',
+          a: 'Email submission@qalamawards.org or message us on WhatsApp on +1 307 291 4664.',
         },
       ],
     },

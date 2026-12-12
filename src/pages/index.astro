@@ -8,6 +8,7 @@ import { site } from '../data/site';
 import sealNavy from '../../brand/logo/qalam-awards-seal-navy.svg';
 
 const [feeWhole, feeDecimals] = site.feeDisplay.split('.');
+const resultsShort = site.resultsDisplay.replace(/ \d{4}$/, '');
 const stampText = `${site.edition} ✦ Open for submissions ✦ ${site.tagline} ✦ `;
 ---
 
@@ -45,21 +46,21 @@ const stampText = `${site.edition} ✦ Open for submissions ✦ ${site.tagline} 
       </div>
     </div>
     <dl class="hero-meta">
-      <div>
-        <dt>Deadline</dt>
-        <dd>{site.deadlineDisplay.replace(` ${site.year}`, '')}</dd>
+      <div class="is-gold">
+        <dt>Prize</dt>
+        <dd>{site.prize.amountDisplay}</dd>
       </div>
       <div>
         <dt>Entry fee, per category</dt>
         <dd>{site.feeDisplay}</dd>
       </div>
       <div>
-        <dt>Categories</dt>
-        <dd>{site.categories.length}</dd>
+        <dt>Winners announced</dt>
+        <dd>{resultsShort}</dd>
       </div>
       <div class="is-hot">
-        <dt>Time remaining</dt>
-        <dd><Deadline /></dd>
+        <dt>Deadline · <Deadline /></dt>
+        <dd>{site.deadlineDisplay.replace(` ${site.year}`, '')}</dd>
       </div>
     </dl>
   </section>
@@ -185,6 +186,30 @@ const stampText = `${site.edition} ✦ Open for submissions ✦ ${site.tagline} 
     </div>
   </section>
 
+  <section class="section prize-block on-dark" id="prize">
+    <div class="wrap">
+      <p class="kicker">The prize</p>
+      <p class="prize-amount">
+        <span class="visually-hidden">{site.prize.amountDisplay} US dollars</span>
+        <span aria-hidden="true">{site.prize.amountDisplay}</span>
+      </p>
+      <h2>What the winner receives</h2>
+      <ol class="prize-list">
+        {
+          site.prize.items.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="prize-results">
+        Winners announced <strong>{site.resultsDisplay}</strong>
+      </p>
+    </div>
+  </section>
+
   <section class="section fee-block">
     <div class="wrap">
       <div class="fee-band">
@@ -207,15 +232,6 @@ const stampText = `${site.edition} ✦ Open for submissions ✦ ${site.tagline} 
     </div>
   </section>
 
-  <section class="section section-paper">
-    <div class="wrap">
-      <p class="kicker">Our supporters</p>
-      <ul class="supporters">
-        {site.supporters.map((name) => <li>{name}</li>)}
-      </ul>
-    </div>
-  </section>
-
   <section class="section section-parchment">
     <div class="wrap">
       <div class="section-head">
@@ -232,7 +248,7 @@ const stampText = `${site.edition} ✦ Open for submissions ✦ ${site.tagline} 
   <section class="section section-navy on-dark cta-band">
     <div class="wrap">
       <h2>Is your book <span class="mark">worth the ink?</span></h2>
-      <p>Complete the submission form before {site.deadlineDisplay}.</p>
+      <p>Complete the submission form before {site.deadlineDisplay}. Winners are announced on {site.resultsDisplay}.</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="/submit/">Submit your book</a>
         <a class="btn btn-outline" href="/contact/">Talk to the awards office</a>

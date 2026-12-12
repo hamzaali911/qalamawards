@@ -33,7 +33,7 @@ The build output is the static `dist/` folder, deployable to any static host.
 ## Editing content
 
 All award facts live in one file, `src/data/site.ts`: the fee, deadline, categories,
-eligibility rules, office addresses, bank details, supporters, and contact details.
+eligibility rules, the prize and results date, office addresses, bank details, and contact details.
 Every page reads from it, so a change there updates the whole site.
 
 To have the submission form post entries to a backend instead of preparing an email,

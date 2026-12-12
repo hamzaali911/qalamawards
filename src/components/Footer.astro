@@ -31,8 +31,7 @@ import sealOne from '../../brand/logo/qalam-awards-seal-one-colour.svg';
       <div>
         <h2>Email</h2>
         <ul>
-          <li><a href={`mailto:${site.emails.general}`}>{site.emails.general}</a></li>
-          <li><a href={`mailto:${site.emails.submissions}`}>{site.emails.submissions}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
         </ul>
       </div>
 
@@ -46,7 +45,7 @@ import sealOne from '../../brand/logo/qalam-awards-seal-one-colour.svg';
 
     <div class="footer-bottom">
       <span>© {site.year} {site.name}</span>
-      <span>Submissions close {site.deadlineDisplay}</span>
+      <span>Submissions close {site.deadlineDisplay} · Winners announced {site.resultsDisplay}</span>
     </div>
   </div>
   <p class="footer-word" aria-hidden="true">{site.name}</p>

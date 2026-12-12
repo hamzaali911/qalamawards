@@ -25,7 +25,7 @@ import { site } from '../data/site';
             data-fee={site.fee}
             data-year={site.year}
             data-edition={site.edition}
-            data-email={site.emails.submissions}
+            data-email={site.email}
             data-endpoint={site.formEndpoint}
             data-offices={JSON.stringify(site.offices)}
           >
@@ -148,7 +148,7 @@ import { site } from '../data/site';
               <li>
                 <h3>Send the entry</h3>
                 <p id="confirm-send-text">
-                  Email the details above to <a href={`mailto:${site.emails.submissions}`}>{site.emails.submissions}</a>.
+                  Email the details above to <a href={`mailto:${site.email}`}>{site.email}</a>.
                 </p>
               </li>
               <li>
@@ -172,7 +172,7 @@ import { site } from '../data/site';
                 }
                 <p class="pending" id="confirm-pay-pending" hidden>
                   Bank details for your region will be announced. Email
-                  <a href={`mailto:${site.emails.submissions}`}>{site.emails.submissions}</a>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
                   and we will send them to you.
                 </p>
               </li>
