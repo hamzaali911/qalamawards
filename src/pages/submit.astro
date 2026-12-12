@@ -110,12 +110,7 @@ import { site } from '../data/site';
                 </div>
                 <div class="field">
                   <label for="f-country">Country</label>
-                  <select id="f-country" name="country" required>
-                    <option value="">Select…</option>
-                    <option>Pakistan</option>
-                    <option>United Kingdom</option>
-                    <option>Other</option>
-                  </select>
+                  <input type="text" id="f-country" name="country" required maxlength="100" autocomplete="country-name" />
                 </div>
               </div>
             </fieldset>
@@ -289,10 +284,13 @@ import { site } from '../data/site';
       return lines.join('\n');
     };
 
-    const regionFor = (country: string) =>
-      country === 'Pakistan' || country === 'United Kingdom'
-        ? country
-        : '';
+    /** Match what the entrant typed to a regional office, if there is one in their country. */
+    const regionFor = (country: string) => {
+      const typed = country.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+      if (typed === 'pakistan') return 'Pakistan';
+      const uk = ['united kingdom', 'the united kingdom', 'uk', 'u k', 'great britain', 'britain', 'gb', 'england', 'scotland', 'wales', 'northern ireland'];
+      return uk.includes(typed) ? 'United Kingdom' : '';
+    };
 
     const showDelivery = (country: string) => {
       const offices: Array<{ region: string; contact: string; phone: string; address: string[] }> =
