@@ -2152,6 +2152,30 @@ main > * + * {
   font-weight: 600;
 }
 
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-legal a,
+.footer-legal button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.footer-legal button:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
 .footer-word {
   margin-top: clamp(1rem, 3vw, 2rem);
   font-family: var(--display);
@@ -2200,4 +2224,89 @@ main > * + * {
 .not-found p {
   margin-top: 1.25rem;
   font-size: 1.25rem;
+}
+
+/* ---------- cookie consent ---------- */
+
+.consent {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  background: var(--white);
+  color: var(--ink);
+  border-top: var(--line);
+  box-shadow: 0 -6px 0 var(--red);
+}
+
+.consent[hidden] {
+  display: none;
+}
+
+.consent .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  padding-block: 1.1rem 1.25rem;
+}
+
+.consent-text {
+  max-width: 46rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.consent-title {
+  margin-bottom: 0.2rem;
+  font-family: var(--display);
+  font-size: 1.375rem;
+  font-weight: 900;
+  font-variation-settings: 'SOFT' 0, 'WONK' 1;
+  line-height: 1.1;
+  word-spacing: 0.08em;
+}
+
+.consent-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1rem;
+  padding-right: 4px;
+}
+
+.consent-actions .btn {
+  min-width: 7.5rem;
+}
+
+.consent-open .sticky-cta {
+  display: none;
+}
+
+@media (max-width: 46rem) {
+  .consent .wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .consent-actions .btn {
+    flex: 1;
+  }
+}
+
+/* ---------- privacy page ---------- */
+
+.prose ul {
+  padding-left: 1.25rem;
+  list-style: square;
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
+.prose .updated {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: 1rem;
+  border-top: var(--line);
+  font-weight: 600;
 }

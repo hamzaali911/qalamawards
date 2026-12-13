@@ -1,0 +1,54 @@
+---
+// Consent banner for the Meta Pixel. The pixel itself is loaded by the
+// inline script in Base.astro, and only after the visitor accepts.
+---
+
+<aside class="consent" data-consent aria-label="Cookie choices" hidden>
+  <div class="wrap">
+    <div class="consent-text">
+      <p class="consent-title">Cookies, with your permission</p>
+      <p>
+        We would like to use Meta cookies to measure visits and our advertising. They are only
+        set if you accept. <a href="/privacy/#cookies">Read the privacy notice</a>.
+      </p>
+    </div>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-sm btn-outline-navy" data-consent-choice="denied">Decline</button>
+      <button type="button" class="btn btn-sm btn-outline-navy" data-consent-choice="granted">Accept</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+  interface Consent {
+    get(): string | null;
+    set(value: 'granted' | 'denied'): void;
+  }
+  const consent = (window as unknown as { qaConsent?: Consent }).qaConsent;
+  const banner = document.querySelector<HTMLElement>('[data-consent]');
+
+  if (consent && banner) {
+    const show = (visible: boolean) => {
+      banner.hidden = !visible;
+      // The submit bar shares the bottom edge; keep it out of the way while the banner is open.
+      document.documentElement.classList.toggle('consent-open', visible);
+    };
+
+    banner.querySelectorAll<HTMLButtonElement>('[data-consent-choice]').forEach((button) => {
+      button.addEventListener('click', () => {
+        consent.set(button.dataset.consentChoice === 'granted' ? 'granted' : 'denied');
+        show(false);
+      });
+    });
+
+    // "Cookie settings" links reopen the banner so a choice can be changed at any time.
+    document.querySelectorAll<HTMLElement>('[data-consent-open]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        show(true);
+        banner.querySelector<HTMLButtonElement>('button')?.focus();
+      });
+    });
+
+    if (consent.get() === null) show(true);
+  }
+</script>
