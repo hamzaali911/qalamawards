@@ -24,11 +24,8 @@ npm run dev
 npm run build
 ```
 
-```bash
-npm run preview
-```
-
-The build output is the static `dist/` folder, deployable to any static host.
+Pages are built as static files. The endpoints under `/api/` run on Vercel as a serverless
+function, so the site is deployed with the Vercel adapter (`@astrojs/vercel`).
 
 ## Editing content
 
@@ -38,6 +35,20 @@ Every page reads from it, so a change there updates the whole site.
 
 To have the submission form post entries to a backend instead of preparing an email,
 set `formEndpoint` in that file to a URL that accepts a JSON POST.
+
+## Sponsored entries
+
+The submission form accepts an optional sponsored entry code. Each code makes one category
+free, works once, and one email address or ISBN can hold only one sponsored entry. When every
+code has been used the field disappears from the form.
+
+- The codes and keys are Vercel environment variables, never files in this repository; see
+  `.env.example` for the names. To issue new codes, change `SPONSORED_CODES` and redeploy.
+- Records are kept in a private Vercel Blob store connected to the project.
+- The awards office sees which code was used for which entry at `/sponsored-admin/`, using the
+  admin key. The page is not linked from the site and is excluded from the sitemap.
+- For local development, copy `.env.example` to `.env`, fill in test values and run
+  `npm run dev`. Records are then written to `.sponsored-dev/` instead of the Blob store.
 
 ## Repository layout
 
