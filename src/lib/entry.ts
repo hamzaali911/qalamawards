@@ -13,6 +13,8 @@ export interface Entry {
   statement: string;
   name: string;
   email: string;
+  /** Country code and number, as "+92 300 1234567". */
+  phone: string;
   role: string;
   country: string;
   sponsoredCode: string;
@@ -22,6 +24,7 @@ const roles = ['Author', 'Publisher', 'Agent or other representative'];
 const categoryNames = new Set(site.categories.map((category) => category.name));
 const referencePattern = /^QA\d{2}-[A-Z2-9]{6}$/;
 const emailPattern = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+const phonePattern = /^\+[1-9][0-9]{0,2} [0-9 ()-]{6,20}$/;
 
 /** A single line of text: no line breaks or control characters, trimmed to a limit. */
 const line = (value: unknown, max: number) =>
@@ -49,6 +52,7 @@ export const readEntry = (data: Record<string, unknown>): { entry: Entry } | { i
     statement: block(data.statement, 800),
     name: line(data.name, 200),
     email: line(data.email, 200),
+    phone: line(data.phone, 30),
     role: line(data.role, 40),
     country: line(data.country, 100),
     sponsoredCode: line(data.sponsoredCode, 40).toUpperCase(),
@@ -59,6 +63,8 @@ export const readEntry = (data: Record<string, unknown>): { entry: Entry } | { i
     if (!entry[name]) return { invalid: name };
   }
   if (!emailPattern.test(entry.email)) return { invalid: 'email' };
+  const phoneDigits = entry.phone.replace(/^\+[0-9]+ /, '').replace(/\D/g, '').length;
+  if (!phonePattern.test(entry.phone) || phoneDigits < 6 || phoneDigits > 15) return { invalid: 'phone' };
   if (!roles.includes(entry.role)) return { invalid: 'role' };
   return { entry };
 };
@@ -116,6 +122,7 @@ const entryLines = (entry: Entry, sponsored: Sponsored) => {
       'SUBMITTED BY',
       `Name: ${entry.name}`,
       `Email: ${entry.email}`,
+      `Phone: ${entry.phone}`,
       `Role: ${entry.role}`,
       `Country: ${entry.country}`,
     ],

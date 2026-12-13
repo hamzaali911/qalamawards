@@ -113,6 +113,36 @@ import { site } from '../data/site';
                   <input type="text" id="f-country" name="country" required maxlength="100" autocomplete="country-name" />
                 </div>
               </div>
+              <div class="field-row field-row-phone">
+                <div class="field">
+                  <label for="f-phone-code">Country code</label>
+                  <input
+                    type="text"
+                    id="f-phone-code"
+                    name="phoneCode"
+                    required
+                    maxlength="6"
+                    inputmode="tel"
+                    autocomplete="tel-country-code"
+                    pattern={String.raw`\+?0{0,2}[1-9][0-9]{0,2}`}
+                    placeholder="+92"
+                    title="Your country’s dialling code, for example +92 or +44"
+                  />
+                </div>
+                <div class="field">
+                  <label for="f-phone">Contact number</label>
+                  <input
+                    type="tel"
+                    id="f-phone"
+                    name="phone"
+                    required
+                    maxlength="20"
+                    autocomplete="tel-national"
+                    pattern={String.raw`[0-9 \(\)\-]{6,20}`}
+                    title="Your phone number without the country code"
+                  />
+                </div>
+              </div>
             </fieldset>
 
             <fieldset class="sponsored" id="sponsored" hidden>
@@ -339,6 +369,10 @@ import { site } from '../data/site';
       });
     };
 
+    /** The contact number as one string: "+92 300 1234567". */
+    const phoneNumber = () =>
+      `+${value('phoneCode').replace(/\D/g, '').replace(/^0+/, '')} ${value('phone').replace(/\s+/g, ' ')}`;
+
     const makeReference = () => {
       const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       const bytes = crypto.getRandomValues(new Uint8Array(6));
@@ -377,6 +411,7 @@ import { site } from '../data/site';
         'SUBMITTED BY',
         `Name: ${value('name')}`,
         `Email: ${value('email')}`,
+        `Phone: ${phoneNumber()}`,
         `Role: ${value('role')}`,
         `Country: ${value('country')}`,
       ];
@@ -488,6 +523,15 @@ import { site } from '../data/site';
       updateFee();
     });
 
+    // A number needs 6 to 15 digits, however it is spaced or punctuated.
+    const phoneInput = document.getElementById('f-phone') as HTMLInputElement;
+    phoneInput.addEventListener('input', () => {
+      const digits = phoneInput.value.replace(/\D/g, '').length;
+      phoneInput.setCustomValidity(
+        phoneInput.value && (digits < 6 || digits > 15) ? 'Enter your phone number, 6 to 15 digits, without the country code.' : '',
+      );
+    });
+
     form.addEventListener('change', updateFee);
     form.addEventListener('input', updateCounters);
     updateFee();
@@ -582,6 +626,7 @@ import { site } from '../data/site';
               statement: value('statement'),
               name: value('name'),
               email: value('email'),
+              phone: phoneNumber(),
               role: value('role'),
               country: value('country'),
               website: value('website'),
@@ -641,6 +686,7 @@ import { site } from '../data/site';
 
     confirmAgain.addEventListener('click', () => {
       form.reset();
+      phoneInput.setCustomValidity('');
       acceptedCode = '';
       refusedAttempt = '';
       setCodeStatus('');

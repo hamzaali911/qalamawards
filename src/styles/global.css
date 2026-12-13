@@ -1693,6 +1693,13 @@ main > * + * {
   }
 }
 
+/* Country code beside the number: the code is short, so it keeps a narrow column on every screen. */
+.field-row.field-row-phone {
+  grid-template-columns: minmax(5.5rem, 8rem) minmax(0, 1fr);
+  /* A label that wraps on a narrow phone must not push its box out of line with the other. */
+  align-items: end;
+}
+
 .field label,
 .field .label {
   display: block;
