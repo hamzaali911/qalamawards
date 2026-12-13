@@ -143,21 +143,29 @@ import { site } from '../data/site';
 
             <p class="form-note"><strong>Sending your book.</strong> {site.deliveryNote}</p>
 
+            {/* Not for people: automated form-fillers complete it, and such entries are dropped. */}
+            <div class="visually-hidden" aria-hidden="true">
+              <label for="f-website">Leave this field empty</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
             <div class="hero-actions" style="justify-content: flex-start; margin-top: 0;">
-              <button type="submit" class="btn btn-navy" id="entry-submit">Prepare my entry</button>
+              <button type="submit" class="btn btn-navy" id="entry-submit">
+                {site.formEndpoint ? 'Submit my entry' : 'Prepare my entry'}
+              </button>
             </div>
             <p class="hint" style="margin-top: 1rem; color: var(--slate); font-size: 0.875rem;">
               {
                 site.formEndpoint
-                  ? 'Your entry is sent to the awards office when you press the button.'
+                  ? 'When you press the button your entry is emailed to the awards office, and a copy is emailed to you. It is not stored on this website.'
                   : 'This form does not store your details on this website. It prepares an email that you send yourself.'
               }
             </p>
           </form>
 
           <div class="confirm" id="confirm" tabindex="-1" hidden>
-            <p class="kicker">Entry ready</p>
-            <h2>Your entry is ready to send</h2>
+            <p class="kicker" id="confirm-kicker">Entry ready</p>
+            <h2 id="confirm-heading">Your entry is ready to send</h2>
             <div class="confirm-ref" id="confirm-ref"></div>
             <p class="confirm-sponsored" id="confirm-sponsored" hidden>Sponsored entry</p>
             <p style="margin-top: 1rem; color: var(--slate);" id="confirm-status"></p>
@@ -169,7 +177,7 @@ import { site } from '../data/site';
 
             <ol class="confirm-steps">
               <li>
-                <h3>Send the entry</h3>
+                <h3 id="confirm-send-heading">Send the entry</h3>
                 <p id="confirm-send-text">
                   Email the details above to <a href={`mailto:${site.email}`}>{site.email}</a>.
                 </p>
@@ -280,6 +288,16 @@ import { site } from '../data/site';
     const confirmAgain = document.getElementById('confirm-again') as HTMLButtonElement;
     const confirmFee = document.getElementById('confirm-fee')!;
     const confirmSendText = document.getElementById('confirm-send-text')!;
+    const confirmKicker = document.getElementById('confirm-kicker')!;
+    const confirmHeading = document.getElementById('confirm-heading')!;
+    const confirmSendHeading = document.getElementById('confirm-send-heading')!;
+    /** The confirmation as written for an entry the entrant still has to email. */
+    const unsent = {
+      kicker: confirmKicker.textContent ?? '',
+      heading: confirmHeading.textContent ?? '',
+      sendHeading: confirmSendHeading.textContent ?? '',
+      sendText: confirmSendText.innerHTML,
+    };
     const confirmDelivery = document.getElementById('confirm-delivery')!;
     const confirmAddress = document.getElementById('confirm-address')!;
 
@@ -287,6 +305,7 @@ import { site } from '../data/site';
     const confirmPay = document.getElementById('confirm-pay')!;
     const confirmPayNone = document.getElementById('confirm-pay-none')!;
     const submitButton = document.getElementById('entry-submit') as HTMLButtonElement;
+    const submitLabel = (submitButton.textContent ?? '').trim();
     const sponsoredBox = document.getElementById('sponsored') as HTMLFieldSetElement;
     const sponsoredInput = document.getElementById('f-sponsored') as HTMLInputElement;
     const sponsoredApply = document.getElementById('sponsored-apply') as HTMLButtonElement;
@@ -502,7 +521,7 @@ import { site } from '../data/site';
           if (result.reason && refusalText[result.reason]) {
             refusedAttempt = key;
             setCodeStatus(
-              `${refusalText[result.reason]} The normal fee applies. Press “Prepare my entry” again to continue at the normal fee.`,
+              `${refusalText[result.reason]} The normal fee applies. Press “${submitLabel}” again to continue at the normal fee.`,
               'error',
             );
           } else {
@@ -532,17 +551,28 @@ import { site } from '../data/site';
         'Nothing has been sent yet. Send the details below by email to complete your entry.';
       showDelivery(value('country'));
 
+      // Start from "not sent": that is the truth unless the server confirms the email went out.
+      confirmKicker.textContent = unsent.kicker;
+      confirmHeading.textContent = unsent.heading;
+      confirmSendHeading.textContent = unsent.sendHeading;
+      confirmSendText.innerHTML = unsent.sendText;
+      confirmMailto.hidden = false;
+
       if (endpoint) {
+        let sent = false;
+        let copySent = false;
+        const timeout = new AbortController();
+        const timer = setTimeout(() => timeout.abort(), 25000);
+        submitButton.disabled = true;
+        submitButton.textContent = 'Sending…';
         try {
           const response = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            signal: timeout.signal,
             body: JSON.stringify({
               reference,
-              year,
               categories,
-              fee: (payable * feeCents) / 100,
-              sponsored: Boolean(sponsoredCode),
               sponsoredCode,
               title: value('title'),
               author: value('author'),
@@ -554,17 +584,32 @@ import { site } from '../data/site';
               email: value('email'),
               role: value('role'),
               country: value('country'),
+              website: value('website'),
             }),
           });
-          if (response.ok) {
-            confirmStatus.textContent =
-              'Your entry has been sent to the awards office. Keep your reference for the payment and the parcel.';
-            document.getElementById('confirm-send')!.hidden = true;
-            (document.getElementById('confirm-send-text') as HTMLElement).textContent =
-              'Your entry has been received. Keep a copy of the details for your records.';
-          }
+          const answer = await response.json();
+          sent = response.ok && answer.ok === true;
+          copySent = sent && answer.copy !== false;
         } catch {
-          // Fall back to the email flow; the status text above already explains it.
+          // Not sent. The entrant is asked to send the email themselves, below.
+        }
+        clearTimeout(timer);
+        submitButton.disabled = false;
+        submitButton.textContent = submitLabel;
+        if (sent) {
+          confirmKicker.textContent = 'Entry received';
+          confirmHeading.textContent = 'Your entry has been sent';
+          confirmStatus.textContent = copySent
+            ? `Your entry has reached the awards office, and a copy has been emailed to ${value('email')}. Keep your reference for the payment and the parcel.`
+            : 'Your entry has reached the awards office. Keep your reference for the payment and the parcel.';
+          confirmMailto.hidden = true;
+          confirmSendHeading.textContent = 'Entry sent';
+          confirmSendText.textContent = copySent
+            ? 'Nothing more to send by email. If the copy is not in your inbox within a few minutes, check your spam folder.'
+            : 'Nothing more to send by email. We could not email you a copy, so keep the details above for your records.';
+        } else {
+          confirmStatus.textContent =
+            'We could not send your entry automatically, so nothing has been sent yet. Send the details below by email to complete your entry.';
         }
       }
 

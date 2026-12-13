@@ -33,8 +33,23 @@ All award facts live in one file, `src/data/site.ts`: the fee, deadline, categor
 eligibility rules, the prize and results date, office addresses, bank details, and contact details.
 Every page reads from it, so a change there updates the whole site.
 
-To have the submission form post entries to a backend instead of preparing an email,
-set `formEndpoint` in that file to a URL that accepts a JSON POST.
+## Entries by email
+
+When the mail settings below are set in the Vercel project, the submission form posts each entry
+to `/api/entry`, which emails it to the submissions address (the entrant is the Reply-To) and
+sends the entrant a copy with the next steps. Nothing is stored on the website. Without the settings, or if sending fails, the form prepares an email for the
+entrant to send instead, so an entry is never lost silently.
+
+| Variable | Purpose |
+| --- | --- |
+| `SMTP_HOST` | Outgoing mail server of the mailbox. |
+| `SMTP_PORT` | `465` (default) or `587`. |
+| `SMTP_USER` | Mailbox login, normally the full email address. |
+| `SMTP_PASS` | Mailbox password. Set it in Vercel only, never in the repository. |
+| `ENTRY_MAIL_TO` | Optional. Where entries go (default: the submissions address). |
+| `ENTRY_MAIL_FROM` | Optional. Sender address, if the login is not an email address. |
+
+The pages are built with these settings, so redeploy after changing them.
 
 ## Sponsored entries
 

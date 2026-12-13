@@ -1,12 +1,16 @@
 import sealGoldUrl from '../../brand/logo/qalam-awards-seal-gold.svg?url';
 import sealNavyUrl from '../../brand/logo/qalam-awards-seal-navy.svg?url';
 import sealOneColourUrl from '../../brand/logo/qalam-awards-seal-one-colour.svg?url';
+import { entryEndpoint } from '../lib/mail-config';
 import { categories, categoryGroups } from './categories';
 
 export type { Category, CategoryGroup } from './categories';
 
 const groupTitles = categoryGroups.map((group) => group.title);
 const groupList = `${groupTitles.slice(0, -1).join(', ')}, and ${groupTitles[groupTitles.length - 1]}`;
+
+/** Set when the server can email entries to the awards office; empty otherwise. */
+const formEndpoint = entryEndpoint();
 
 /** Who pays for postage and how many copies to send, as worded by the organiser. */
 const deliveryNote =
@@ -115,10 +119,11 @@ export const site = {
   ] as { name: string; icon: 'linkedin' | 'instagram' | 'facebook'; url: string }[],
 
   /**
-   * Optional URL that accepts a JSON POST of the entry form.
-   * Leave empty to have the form prepare an email to the submissions address instead.
+   * Where the entry form posts to. Set when the mail settings exist (see src/lib/mail-config.ts):
+   * the entry is then emailed to the submissions address by the server. Empty otherwise, and the
+   * form prepares an email for the entrant to send instead.
    */
-  formEndpoint: '',
+  formEndpoint,
 
   /** Shown wherever the site says where to send the book. */
   deliveryNote,
@@ -383,7 +388,9 @@ export const site = {
         },
         {
           q: 'What happens after I complete the form?',
-          a: 'The form shows your submission reference and your total fee, and prepares an email with your entry to submissions@qalamawards.org. After sending it, pay the fee by bank transfer and send one copy of your book.',
+          a: formEndpoint
+            ? 'Your entry is sent to the awards office and a copy is emailed to you. The form shows your submission reference and your total fee. Then pay the fee by bank transfer and send one copy of your book.'
+            : 'The form shows your submission reference and your total fee, and prepares an email with your entry to submissions@qalamawards.org. After sending it, pay the fee by bank transfer and send one copy of your book.',
         },
       ],
     },
