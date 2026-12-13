@@ -98,6 +98,9 @@ export const site = {
    */
   formEndpoint: '',
 
+  /** Shown beside the sponsored-entry code field on the submission form. */
+  sponsoredNote: 'Sponsored entries are by invitation only. If you have been given a code, enter it here.',
+
   /**
    * Meta (Facebook) Pixel ID for the "Qalam Awards Website" pixel. It loads only after a visitor
    * accepts cookies. Leave empty to switch tracking and the cookie banner off.

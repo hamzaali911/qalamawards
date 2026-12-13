@@ -115,8 +115,34 @@ import { site } from '../data/site';
               </div>
             </fieldset>
 
+            <fieldset class="sponsored" id="sponsored" hidden>
+              <legend>Sponsored entry</legend>
+              <p class="fieldset-note">{site.sponsoredNote}</p>
+              <div class="field">
+                <label for="f-sponsored">Sponsored entry code <span class="hint">(optional)</span></label>
+                <div class="code-row">
+                  <input
+                    type="text"
+                    id="f-sponsored"
+                    name="sponsoredCode"
+                    maxlength="40"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    aria-describedby="sponsored-status sponsored-terms"
+                  />
+                  <button type="button" class="btn btn-outline-navy btn-sm" id="sponsored-apply">Apply code</button>
+                </div>
+                <p class="code-status" id="sponsored-status" role="status"></p>
+                <p class="hint" id="sponsored-terms">
+                  A code makes one category free and can be used once. Using it records the code,
+                  your email address and the ISBN with the awards office.
+                </p>
+              </div>
+            </fieldset>
+
             <div class="hero-actions" style="justify-content: flex-start; margin-top: 0;">
-              <button type="submit" class="btn btn-navy">Prepare my entry</button>
+              <button type="submit" class="btn btn-navy" id="entry-submit">Prepare my entry</button>
             </div>
             <p class="hint" style="margin-top: 1rem; color: var(--slate); font-size: 0.875rem;">
               {
@@ -131,6 +157,7 @@ import { site } from '../data/site';
             <p class="kicker">Entry ready</p>
             <h2>Your entry is ready to send</h2>
             <div class="confirm-ref" id="confirm-ref"></div>
+            <p class="confirm-sponsored" id="confirm-sponsored" hidden>Sponsored entry</p>
             <p style="margin-top: 1rem; color: var(--slate);" id="confirm-status"></p>
             <pre id="confirm-summary"></pre>
             <div class="confirm-actions" id="confirm-send">
@@ -147,6 +174,10 @@ import { site } from '../data/site';
               </li>
               <li>
                 <h3>Pay the entry fee</h3>
+                <p id="confirm-pay-none" hidden>
+                  Nothing to pay. This is a sponsored entry and its fee has been waived.
+                </p>
+                <div id="confirm-pay">
                 <p>Transfer <strong id="confirm-fee"></strong> to the account for your region and quote your reference with the payment.</p>
                 {
                   site.payment.accounts.map((account) => (
@@ -164,6 +195,7 @@ import { site } from '../data/site';
                     </div>
                   ))
                 }
+                </div>
               </li>
               <li>
                 <h3>Deliver your books</h3>
@@ -236,6 +268,20 @@ import { site } from '../data/site';
     const confirmDelivery = document.getElementById('confirm-delivery')!;
     const confirmAddress = document.getElementById('confirm-address')!;
 
+    const confirmSponsored = document.getElementById('confirm-sponsored')!;
+    const confirmPay = document.getElementById('confirm-pay')!;
+    const confirmPayNone = document.getElementById('confirm-pay-none')!;
+    const submitButton = document.getElementById('entry-submit') as HTMLButtonElement;
+    const sponsoredBox = document.getElementById('sponsored') as HTMLFieldSetElement;
+    const sponsoredInput = document.getElementById('f-sponsored') as HTMLInputElement;
+    const sponsoredApply = document.getElementById('sponsored-apply') as HTMLButtonElement;
+    const sponsoredStatus = document.getElementById('sponsored-status')!;
+
+    /** The sponsored code that has been checked and accepted. It takes one category off the fee. */
+    let acceptedCode = '';
+    /** The code, email and ISBN of an attempt the server refused; submitting it again goes ahead at the normal fee. */
+    let refusedAttempt = '';
+
     const selectedCategories = () =>
       Array.from(form.querySelectorAll<HTMLInputElement>('input[name="categories"]:checked')).map(
         (input) => input.value,
@@ -243,11 +289,12 @@ import { site } from '../data/site';
 
     const updateFee = () => {
       const count = selectedCategories().length;
-      total.textContent = money(count);
+      const free = acceptedCode && count > 0 ? 1 : 0;
+      total.textContent = money(count - free);
       calc.textContent =
         count === 0
           ? 'No categories selected'
-          : `${count} ${count === 1 ? 'category' : 'categories'} × ${money(1)}`;
+          : `${count} ${count === 1 ? 'category' : 'categories'} × ${money(1)}${free ? ', less 1 sponsored' : ''}`;
       if (count > 0) catError.hidden = true;
     };
 
@@ -270,10 +317,12 @@ import { site } from '../data/site';
       return field ? field.value.trim() : '';
     };
 
-    const buildSummary = (reference: string, categories: string[]) => {
+    const buildSummary = (reference: string, categories: string[], sponsoredCode: string) => {
+      const payable = categories.length - (sponsoredCode ? 1 : 0);
       const lines = [
         `${edition.toUpperCase()} — BOOK SUBMISSION`,
         `Reference: ${reference}`,
+        ...(sponsoredCode ? [`Entry type: SPONSORED (code ${sponsoredCode}, one category fee waived)`] : []),
         '',
         'BOOK',
         `Title: ${value('title')}`,
@@ -283,7 +332,7 @@ import { site } from '../data/site';
         '',
         `CATEGORIES (${categories.length})`,
         ...categories.map((name) => `- ${name}`),
-        `Total fee: ${money(categories.length)} (${categories.length} × ${money(1)})`,
+        `Total fee: ${money(payable)} (${categories.length} × ${money(1)}${sponsoredCode ? ', less 1 sponsored category' : ''})`,
         '',
         'DESCRIPTION',
         value('description'),
@@ -325,10 +374,87 @@ import { site } from '../data/site';
       }
     };
 
+    // ---- sponsored entry codes ----
+
+    const refusalText: Record<string, string> = {
+      invalid: 'This code is not recognised.',
+      used: 'This code has already been used.',
+      email: 'A sponsored entry has already been made with this email address.',
+      isbn: 'A sponsored entry has already been made for this ISBN.',
+      closed: 'Sponsored entries are now closed.',
+    };
+
+    const typedCode = () => sponsoredInput.value.trim();
+    const attempt = () => ({ code: typedCode(), email: value('email'), isbn: value('isbn') });
+    const attemptKey = () => Object.values(attempt()).join('|').toLowerCase();
+
+    const setCodeStatus = (text: string, state: 'ok' | 'error' | '' = '') => {
+      sponsoredStatus.textContent = text;
+      sponsoredStatus.dataset.state = state;
+    };
+
+    const askServer = async (action: 'check' | 'redeem'): Promise<{ ok: boolean; reason?: string; reference?: string }> => {
+      try {
+        const response = await fetch(`/api/sponsored/${action}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(attempt()),
+        });
+        return await response.json();
+      } catch {
+        return { ok: false, reason: 'unavailable' };
+      }
+    };
+
+    /** The code field is only offered while sponsored places remain. */
+    const refreshSponsored = async () => {
+      try {
+        const response = await fetch('/api/sponsored/status', { headers: { Accept: 'application/json' } });
+        sponsoredBox.hidden = !(await response.json()).open;
+      } catch {
+        sponsoredBox.hidden = true;
+      }
+    };
+
+    sponsoredInput.addEventListener('input', () => {
+      acceptedCode = '';
+      setCodeStatus('');
+      updateFee();
+    });
+
+    sponsoredApply.addEventListener('click', async () => {
+      const code = typedCode();
+      if (!code) {
+        setCodeStatus('Enter your code first.', 'error');
+        sponsoredInput.focus();
+        return;
+      }
+      sponsoredApply.disabled = true;
+      setCodeStatus('Checking the code…');
+      const key = attemptKey();
+      const result = await askServer('check');
+      sponsoredApply.disabled = false;
+      if (typedCode() !== code) return;
+      if (result.ok) {
+        acceptedCode = code;
+        refusedAttempt = '';
+        setCodeStatus('Code accepted. One category is free.', 'ok');
+      } else if (result.reason && refusalText[result.reason]) {
+        acceptedCode = '';
+        refusedAttempt = key;
+        setCodeStatus(`${refusalText[result.reason]} The normal fee applies.`, 'error');
+      } else {
+        acceptedCode = '';
+        setCodeStatus('The code could not be checked just now. Please try again.', 'error');
+      }
+      updateFee();
+    });
+
     form.addEventListener('change', updateFee);
     form.addEventListener('input', updateCounters);
     updateFee();
     updateCounters();
+    refreshSponsored();
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -340,15 +466,48 @@ import { site } from '../data/site';
       }
       if (!form.reportValidity()) return;
 
-      const reference = makeReference();
-      const summary = buildSummary(reference, categories);
-      const subject = `${edition} submission ${reference}: ${value('title')}`;
+      let reference = makeReference();
+      let sponsoredCode = '';
+      if (!sponsoredBox.hidden && typedCode() && attemptKey() !== refusedAttempt) {
+        // Using the code is final, so it only happens here, once the whole form is valid.
+        const key = attemptKey();
+        submitButton.disabled = true;
+        const result = await askServer('redeem');
+        submitButton.disabled = false;
+        if (result.ok && result.reference) {
+          sponsoredCode = typedCode().toUpperCase();
+          reference = result.reference;
+        } else {
+          acceptedCode = '';
+          updateFee();
+          if (result.reason && refusalText[result.reason]) {
+            refusedAttempt = key;
+            setCodeStatus(
+              `${refusalText[result.reason]} The normal fee applies. Press “Prepare my entry” again to continue at the normal fee.`,
+              'error',
+            );
+          } else {
+            setCodeStatus(
+              'The code could not be checked just now. Try again, or clear the code to continue at the normal fee.',
+              'error',
+            );
+          }
+          sponsoredInput.focus();
+          return;
+        }
+      }
+      const payable = categories.length - (sponsoredCode ? 1 : 0);
+      const summary = buildSummary(reference, categories, sponsoredCode);
+      const subject = `${edition} submission ${reference}${sponsoredCode ? ' [Sponsored]' : ''}: ${value('title')}`;
       const mailto = `mailto:${submissionsEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
 
       confirmRef.textContent = reference;
       confirmSummary.textContent = summary;
       confirmMailto.href = mailto;
-      confirmFee.textContent = money(categories.length);
+      confirmFee.textContent = money(payable);
+      confirmSponsored.hidden = !sponsoredCode;
+      confirmPay.hidden = payable === 0;
+      confirmPayNone.hidden = payable > 0;
       confirmStatus.textContent =
         'Nothing has been sent yet. Send the details below by email to complete your entry.';
       showDelivery(value('country'));
@@ -362,7 +521,9 @@ import { site } from '../data/site';
               reference,
               year,
               categories,
-              fee: (categories.length * feeCents) / 100,
+              fee: (payable * feeCents) / 100,
+              sponsored: Boolean(sponsoredCode),
+              sponsoredCode,
               title: value('title'),
               author: value('author'),
               isbn: value('isbn'),
@@ -409,6 +570,10 @@ import { site } from '../data/site';
 
     confirmAgain.addEventListener('click', () => {
       form.reset();
+      acceptedCode = '';
+      refusedAttempt = '';
+      setCodeStatus('');
+      refreshSponsored();
       updateFee();
       updateCounters();
       confirmPanel.hidden = true;

@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Sponsored entries" description="Awards office view of sponsored entry codes.">
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Awards office</p>
+      <h1>Sponsored entries</h1>
+      <p>Every sponsored entry code and the entry it was used for.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <form class="entry-form admin-key" id="admin-form" data-email={site.email}>
+        <div class="field">
+          <label for="admin-key">Admin key</label>
+          <div class="code-row">
+            <input type="password" id="admin-key" required autocomplete="off" />
+            <button type="submit" class="btn btn-navy btn-sm">Show entries</button>
+          </div>
+          <p class="code-status" id="admin-status" role="status"></p>
+        </div>
+      </form>
+
+      <div id="admin-report" hidden>
+        <p class="admin-count" id="admin-count"></p>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">Code</th>
+                <th scope="col">Status</th>
+                <th scope="col">Reference</th>
+                <th scope="col">Email</th>
+                <th scope="col">ISBN</th>
+                <th scope="col">Used on</th>
+              </tr>
+            </thead>
+            <tbody id="admin-rows"></tbody>
+          </table>
+        </div>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-outline-navy btn-sm" id="admin-csv">Download as CSV</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  interface Row {
+    number: number;
+    code: string;
+    used: boolean;
+    reference?: string;
+    email?: string;
+    isbn?: string;
+    usedAt?: string;
+  }
+
+  const form = document.getElementById('admin-form') as HTMLFormElement;
+  const keyInput = document.getElementById('admin-key') as HTMLInputElement;
+  const status = document.getElementById('admin-status')!;
+  const report = document.getElementById('admin-report')!;
+  const count = document.getElementById('admin-count')!;
+  const body = document.getElementById('admin-rows')!;
+  const csvButton = document.getElementById('admin-csv') as HTMLButtonElement;
+  let rows: Row[] = [];
+
+  // Codes are stored without dashes; show them the way they were handed out.
+  const pretty = (code: string) => (/^SP[A-Z0-9]{8}$/.test(code) ? `${code.slice(0, 2)}-${code.slice(2, 6)}-${code.slice(6)}` : code);
+  const when = (iso?: string) => (iso ? new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '');
+  const cells = (row: Row) => [
+    String(row.number),
+    pretty(row.code),
+    row.used ? 'Sponsored: used' : 'Not used',
+    row.reference ?? '',
+    row.email ?? '',
+    row.isbn ?? '',
+    when(row.usedAt),
+  ];
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    status.dataset.state = '';
+    status.textContent = 'Loading…';
+    report.hidden = true;
+    try {
+      const response = await fetch('/api/sponsored/admin', {
+        headers: { Authorization: `Bearer ${keyInput.value.trim()}`, Accept: 'application/json' },
+      });
+      if (response.status === 401) throw new Error('That key is not correct.');
+      if (!response.ok) throw new Error('The records could not be loaded just now.');
+      const data: { used: number; total: number; codes: Row[] } = await response.json();
+      rows = data.codes;
+      count.textContent = `${data.used} of ${data.total} sponsored entries used`;
+      body.replaceChildren(
+        ...rows.map((row) => {
+          const tr = document.createElement('tr');
+          if (row.used) tr.className = 'is-used';
+          cells(row).forEach((text) => {
+            const td = document.createElement('td');
+            td.textContent = text;
+            tr.append(td);
+          });
+          return tr;
+        }),
+      );
+      status.textContent = '';
+      report.hidden = false;
+    } catch (error) {
+      status.dataset.state = 'error';
+      status.textContent = error instanceof Error ? error.message : 'Something went wrong.';
+    }
+  });
+
+  csvButton.addEventListener('click', () => {
+    const quote = (text: string) => `"${text.replace(/"/g, '""')}"`;
+    const lines = [['No.', 'Code', 'Status', 'Reference', 'Email', 'ISBN', 'Used on'], ...rows.map(cells)];
+    const blob = new Blob([lines.map((line) => line.map(quote).join(',')).join('\r\n')], { type: 'text/csv' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'qalam-sponsored-entries.csv';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+</script>

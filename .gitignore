@@ -21,3 +21,6 @@ Thumbs.db
 
 # Local screenshots
 shots/
+
+# Sponsored-entry records written by the dev server
+.sponsored-dev/
