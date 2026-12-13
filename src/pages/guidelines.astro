@@ -3,16 +3,17 @@ import Base from '../layouts/Base.astro';
 import Deadline from '../components/Deadline.astro';
 import Faq from '../components/Faq.astro';
 import { site } from '../data/site';
+import { entrySchema } from '../lib/schema';
 
 const paymentFaqs = site.faqGroups.find((group) => group.slug === 'payment-and-delivery')?.items ?? [];
 ---
 
-<Base title="Entry guidelines, eligibility and fees" description={`Who can enter ${site.edition}, what it costs and how to enter your book. ${site.feeDisplay} per category; submissions close ${site.deadlineDisplay}.`}>
+<Base title={`Entry Guidelines, Fees & Deadlines | ${site.edition}`} description={`Who can enter the ${site.edition}, what it costs and how to enter your book. ${site.feeDisplay} per category; submissions close ${site.deadlineDisplay}.`} schema={[entrySchema]}>
   <section class="page-head">
     <div class="wrap">
       <p class="kicker">Guidelines</p>
       <h1>Eligibility, fees, and how to enter</h1>
-      <p>How to enter your book for {site.edition}. Submissions close {site.deadlineDisplay}. <Deadline /></p>
+      <p>How to enter your book for the {site.edition}. Submissions close {site.deadlineDisplay}. <Deadline /></p>
     </div>
   </section>
 

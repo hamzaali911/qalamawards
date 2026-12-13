@@ -12,5 +12,7 @@ export default defineConfig({
   // The Muslim Book Awards page was removed; send old links to the category list.
   redirects: {
     '/muslim-book-awards': '/categories/',
+    // The sitemap lives at /sitemap-index.xml; send the conventional address there too.
+    '/sitemap.xml': '/sitemap-index.xml',
   },
 });

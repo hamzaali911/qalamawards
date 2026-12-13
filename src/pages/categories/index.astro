@@ -1,7 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
-import CategoryCard from '../components/CategoryCard.astro';
-import { site } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import { site } from '../../data/site';
 
 const groupNames = site.categoryGroups.map((group) => group.title).join(', ');
 const listSchema = {
@@ -17,13 +17,13 @@ const listSchema = {
 };
 ---
 
-<Base title={`${site.categories.length} book award categories`} description={`The ${site.categories.length} book award categories of ${site.edition}: ${groupNames}.`} schema={[listSchema]}>
+<Base title={`Book Award Categories ${site.year} | Fiction, Poetry, Children’s Books — ${site.name}`} description={`The ${site.categories.length} book award categories of the ${site.edition}: ${groupNames}.`} schema={[listSchema]}>
   <section class="page-head">
     <div class="wrap">
       <p class="kicker">Categories</p>
       <h1>{site.categories.length} categories</h1>
       <p>
-        {site.edition} has {site.categories.length} book award categories. A book may be entered
+        The {site.edition} has {site.categories.length} book award categories. A book may be entered
         in more than one. The {site.feeDisplay} fee is charged separately for each.
       </p>
     </div>
@@ -51,7 +51,7 @@ const listSchema = {
         site.categoryGroups.map((group) => (
           <div class="cat-group" id={group.slug}>
             <div class="cat-group-head">
-              <h2>{group.title}</h2>
+              <h2><a href={`/categories/${group.slug}/`}>{group.title}</a></h2>
               <p>{group.blurb}</p>
             </div>
             <ul class="cat-grid">

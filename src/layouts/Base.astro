@@ -22,7 +22,8 @@ interface Props {
 
 const { title, description = site.description, noindex = false, schema = [] } = Astro.props;
 const isHome = Astro.url.pathname === '/';
-const pageTitle = title ? `${title} · ${site.name}` : site.homeTitle;
+// Titles that already carry the brand are used as given; the rest get it appended.
+const pageTitle = !title ? site.homeTitle : title.includes(site.name) ? title : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
 const ogImageAlt = `${site.edition}: ${site.tagline}`;
@@ -57,16 +58,26 @@ const siteSchema = {
 const schemas = [orgSchema, ...(isHome ? [siteSchema] : []), ...schema];
 const showStickyCta = !Astro.url.pathname.startsWith('/submit');
 const pixelId = site.metaPixelId;
-// The Meta Pixel is only loaded once the visitor has accepted cookies. The choice is kept in
-// localStorage, read here before any page script runs, and exposed as window.qaConsent.
-const consentCode = `(function(w,d){var KEY='qa-cookie-consent',ID='${pixelId}';
-function load(){if(w.fbq)return;!function(f,b,e,v,n,t,s){n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(w,d,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',ID);fbq('track','PageView');}
-function clear(){['_fbp','_fbc'].forEach(function(n){var h=location.hostname.replace(/^www\\./,'');[h,'.'+h,''].forEach(function(dm){d.cookie=n+'=; Max-Age=0; path=/'+(dm?'; domain='+dm:'');});});}
+const gaId = site.googleAnalyticsId;
+const tracking = Boolean(pixelId || gaId);
+// The Meta Pixel and Google Analytics are only loaded once the visitor has accepted cookies.
+// The choice is kept in localStorage, read here before any page script runs, and exposed as
+// window.qaConsent. Declining stops both and removes the cookies they set.
+const consentCode = `(function(w,d){var KEY='qa-cookie-consent',PIXEL='${pixelId}',GA='${gaId}';
+function pixel(){if(!PIXEL)return;if(w.fbq){fbq('consent','grant');return;}!function(f,b,e,v,n,t,s){n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(w,d,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL);fbq('track','PageView');}
+function analytics(){if(!GA)return;w['ga-disable-'+GA]=false;if(w.gtag){gtag('consent','update',{analytics_storage:'granted'});return;}
+w.dataLayer=w.dataLayer||[];w.gtag=function(){dataLayer.push(arguments);};
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+gtag('js',new Date());gtag('config',GA);
+var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;d.head.appendChild(s);}
+function stop(){if(w.fbq)fbq('consent','revoke');if(GA){w['ga-disable-'+GA]=true;if(w.gtag)gtag('consent','update',{analytics_storage:'denied'});}
+var names=['_fbp','_fbc'];if(GA)names.push('_ga','_ga_'+GA.replace(/^G-/,''));
+names.forEach(function(n){var h=location.hostname.replace(/^www\\./,'');[h,'.'+h,''].forEach(function(dm){d.cookie=n+'=; Max-Age=0; path=/'+(dm?'; domain='+dm:'');});});}
 function get(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
 w.qaConsent={get:get,set:function(v){var was=get();try{localStorage.setItem(KEY,v);}catch(e){}
-if(v==='granted'){if(w.fbq){fbq('consent','grant');}else{load();}}else{if(w.fbq){fbq('consent','revoke');}clear();}
+if(v==='granted'){pixel();analytics();}else{stop();}
 if(v!==was){d.dispatchEvent(new CustomEvent('qa:consent',{detail:v}));}}};
-if(get()==='granted')load();})(window,document);`;
+if(get()==='granted'){pixel();analytics();}})(window,document);`;
 ---
 
 <!doctype html>
@@ -98,7 +109,7 @@ if(get()==='granted')load();})(window,document);`;
     <meta name="twitter:image" content={ogImage} />
     {schemas.map((item) => <script type="application/ld+json" is:inline set:html={JSON.stringify(item)} />)}
     <slot name="head" />
-    {pixelId && <script is:inline set:html={consentCode} />}
+    {tracking && <script is:inline set:html={consentCode} />}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -108,6 +119,6 @@ if(get()==='granted')load();})(window,document);`;
     </main>
     <Footer />
     {showStickyCta && <StickyCta />}
-    {pixelId && <CookieConsent />}
+    {tracking && <CookieConsent />}
   </body>
 </html>

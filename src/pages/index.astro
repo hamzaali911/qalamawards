@@ -5,6 +5,7 @@ import Faq from '../components/Faq.astro';
 import FitCards from '../components/FitCards.astro';
 import Ticker from '../components/Ticker.astro';
 import { site } from '../data/site';
+import { entrySchema } from '../lib/schema';
 import sealNavy from '../../brand/logo/qalam-awards-seal-navy.svg';
 
 const [feeWhole, feeDecimals] = site.feeDisplay.split('.');
@@ -12,7 +13,7 @@ const resultsShort = site.resultsDisplay.replace(/ \d{4}$/, '');
 const stampText = `${site.edition} ✦ Open for submissions ✦ ${site.tagline} ✦ `;
 ---
 
-<Base>
+<Base schema={[entrySchema]}>
   <section class="hero">
     <div class="wrap">
       <span class="hero-word" lang="ar" dir="rtl" aria-hidden="true">قلم</span>
@@ -129,7 +130,7 @@ const stampText = `${site.edition} ✦ Open for submissions ✦ ${site.tagline} 
           site.categoryGroups.map((group) => (
             <a
               class="toc-row"
-              href={`/categories/#${group.slug}`}
+              href={`/categories/${group.slug}/`}
             >
               <span class="toc-title">{group.title}</span>
               <span class="toc-count" aria-hidden="true">{String(group.categories.length).padStart(2, '0')}</span>

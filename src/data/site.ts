@@ -52,7 +52,7 @@ export interface FitItem {
 
 export const site = {
   name: 'Qalam Awards',
-  edition: 'Qalam Award 2026',
+  edition: 'Qalam Awards 2026',
   year: 2026,
   tagline: 'For books worth the ink',
   url: 'https://qalamawards.org',
@@ -63,15 +63,15 @@ export const site = {
   googleSiteVerification: 'H9cOZFrn3sD7sFEGEB8P8XlItKcOR_7muRqt_Z1EWyk',
 
   /** Home page <title>. Says what the award is, for search results. */
-  homeTitle: 'Qalam Award 2026 · Indie and self-published book award',
+  homeTitle: 'Qalam Awards 2026 | International Book Award for Independent Authors & Publishers',
   /** Default meta description. Kept under about 155 characters so search results show it whole. */
   description:
-    `A book award for independent publishers, self-published authors, small presses and university presses. ${categories.length} categories, $1,000 prize. Closes 25 December 2026.`,
+    `Enter the Qalam Awards 2026: an international book award for independent authors, self-published books and small presses. ${categories.length} categories. Entries close 25 Dec 2026.`,
   /** Home page hero. Kept to the length of the original line so the buttons stay in view. */
   heroLede:
     'A book award open to independent publishers, self-published authors, small presses, and university presses worldwide, celebrating the creativity, diversity, and quality shaping today’s publishing landscape.',
   intro:
-    'Qalam Award 2026 is a book award open to independent publishers, self-published authors, small presses, and university presses worldwide. It celebrates the creativity, diversity, and quality shaping today’s publishing landscape.',
+    'Qalam Awards 2026 is a book award open to independent publishers, self-published authors, small presses, and university presses worldwide. It celebrates the creativity, diversity, and quality shaping today’s publishing landscape.',
 
   /** Fee per category, as supplied. */
   fee: 89.99,
@@ -134,6 +134,12 @@ export const site = {
    * accepts cookies. Leave empty to switch tracking and the cookie banner off.
    */
   metaPixelId: '1477991112070081',
+
+  /**
+   * Google Analytics 4 measurement ID for the "Qalam Awards Website" stream. Like the pixel, it
+   * loads only after a visitor accepts cookies. Leave empty to switch it off.
+   */
+  googleAnalyticsId: 'G-2YYMYFZ6Q7',
 
   seals: {
     gold: sealGoldUrl,

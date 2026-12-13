@@ -20,6 +20,10 @@ export interface CategoryGroup {
   slug: string;
   title: string;
   blurb: string;
+  /** Heading of the group's own page, /categories/<slug>/. */
+  heading: string;
+  /** <title> of the group's own page, before the site name. */
+  searchTitle: string;
   categories: Category[];
 }
 
@@ -27,12 +31,16 @@ const groupsInput: {
   slug: string;
   title: string;
   blurb: string;
+  heading: string;
+  searchTitle: string;
   categories: CategoryInput[];
 }[] = [
   {
     slug: 'fiction',
     title: 'Fiction',
     blurb: 'Novels, novellas and stories, in every genre.',
+    heading: 'Fiction book award categories',
+    searchTitle: 'Fiction Book Award Categories 2026',
     categories: [
       { name: 'General Fiction', description: 'Novels and novellas that do not sit in a single genre.' },
       { name: 'Literary Fiction', description: 'Fiction led by language, character and ideas.' },
@@ -51,6 +59,8 @@ const groupsInput: {
     slug: 'non-fiction',
     title: 'Non-Fiction',
     blurb: 'True stories, ideas, expertise and practical guidance.',
+    heading: 'Non-fiction book award categories',
+    searchTitle: 'Non-Fiction Book Award Categories 2026',
     categories: [
       { name: 'General Non-Fiction', description: 'Narrative and general non-fiction that does not sit in a single subject.' },
       { name: 'Biography & Memoir', description: 'Biography, autobiography and memoir.' },
@@ -77,6 +87,8 @@ const groupsInput: {
     slug: 'poetry-and-drama',
     title: 'Poetry & Drama',
     blurb: 'Verse and writing for performance.',
+    heading: 'Poetry and drama book award categories',
+    searchTitle: 'Poetry & Drama Book Award Categories 2026',
     categories: [
       { name: 'Poetry', description: 'Collections of poetry by a single poet, in any form or tradition.' },
       { name: 'Drama & Screenwriting', description: 'Published plays and screenplays.' },
@@ -86,6 +98,8 @@ const groupsInput: {
     slug: 'children-and-young-adult',
     title: 'Children’s & Young Adult',
     blurb: 'Books for readers from their first pages to their late teens.',
+    heading: 'Children’s and young adult book award categories',
+    searchTitle: 'Children’s & Young Adult Book Award Categories 2026',
     categories: [
       { name: 'Kids Story Book', description: 'Story books written for children.' },
       { name: 'Kids Pop-Up Books', description: 'Pop-up, movable and paper-engineered books for children.' },
@@ -101,6 +115,8 @@ const groupsInput: {
     slug: 'translation-and-languages',
     title: 'Translation & Languages',
     blurb: 'Books that cross from one language to another, and books beyond English.',
+    heading: 'Translation and languages book award categories',
+    searchTitle: 'Translation & Languages Book Award Categories 2026',
     categories: [
       { name: 'Translated Literature', description: 'Translated works of fiction, non-fiction or poetry.' },
       { name: 'Urdu Literature', description: 'Fiction, non-fiction or poetry written in Urdu.' },
@@ -111,6 +127,8 @@ const groupsInput: {
     slug: 'special-awards',
     title: 'Special Awards',
     blurb: 'Recognition for the people and the craft behind the book.',
+    heading: 'Special award categories',
+    searchTitle: 'Special Book Awards 2026: Debut, Self-Published, Small Press',
     categories: [
       { name: 'Debut Author', description: 'An author’s first published book, in any genre.' },
       { name: 'Self-Published Book', description: 'A book published by its own author.' },

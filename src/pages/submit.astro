@@ -4,7 +4,7 @@ import Deadline from '../components/Deadline.astro';
 import { site } from '../data/site';
 ---
 
-<Base title={`Submit your book to ${site.edition}`} description={`Enter your book for ${site.edition}, a book award for independent and self-published books. ${site.feeDisplay} per category; submissions close ${site.deadlineDisplay}.`}>
+<Base title={`Submit Your Book | Enter the ${site.edition}`} description={`Enter your book for the ${site.edition}, a book award for independent and self-published books. ${site.feeDisplay} per category; submissions close ${site.deadlineDisplay}.`}>
   <header class="page-head">
     <div class="wrap">
       <p class="kicker">Submission</p>
@@ -241,12 +241,23 @@ import { site } from '../data/site';
       const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq;
       if (fbq) fbq('track', event, data);
     };
-    // The pixel only exists once cookies are accepted, which can happen while this page is open.
-    let checkoutSent = false;
+    /** Send an event to Google Analytics, if it is installed and not blocked. */
+    const analytics = (event: string, data?: Record<string, unknown>) => {
+      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      if (gtag) gtag('event', event, data);
+    };
+    // Both tools only exist once cookies are accepted, which can happen while this page is open.
+    let pixelCheckoutSent = false;
+    let analyticsCheckoutSent = false;
     const sendCheckout = () => {
-      if (checkoutSent || !('fbq' in window)) return;
-      checkoutSent = true;
-      pixel('InitiateCheckout', { content_name: 'Submission form' });
+      if (!pixelCheckoutSent && 'fbq' in window) {
+        pixelCheckoutSent = true;
+        pixel('InitiateCheckout', { content_name: 'Submission form' });
+      }
+      if (!analyticsCheckoutSent && 'gtag' in window) {
+        analyticsCheckoutSent = true;
+        analytics('begin_checkout', { currency: 'USD', value: fee });
+      }
     };
     sendCheckout();
     document.addEventListener('qa:consent', (event) => {
@@ -561,6 +572,12 @@ import { site } from '../data/site';
       confirmPanel.hidden = false;
       // Only reached after a valid submission, never on page load or a failed validation.
       pixel('CompleteRegistration', { content_name: 'Submission form' });
+      // A paid entry is a purchase for the amount due; a fully sponsored one is a lead.
+      if (payable > 0) {
+        analytics('purchase', { transaction_id: reference, currency: 'USD', value: (payable * feeCents) / 100 });
+      } else {
+        analytics('generate_lead', { currency: 'USD', value: 0 });
+      }
       confirmPanel.focus();
       confirmPanel.scrollIntoView({ block: 'start' });
     });

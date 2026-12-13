@@ -41,6 +41,7 @@ export const GET: APIRoute = () => {
     `- [Submit your book](${page('/submit/')}): the entry form`,
     `- [Guidelines](${page('/guidelines/')}): eligibility, fees, how to enter, where to send the book`,
     `- [Categories](${page('/categories/')}): all ${site.categories.length} categories with descriptions`,
+    ...site.categoryGroups.map((group) => `- [${group.title} categories](${page(`/categories/${group.slug}/`)}): ${group.blurb}`),
     `- [FAQ](${page('/faq/')}): common questions about entering`,
     `- [About](${page('/about/')}): why the award exists`,
     `- [Contact](${page('/contact/')}): the awards office and regional offices`,

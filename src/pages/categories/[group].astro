@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import { site, type CategoryGroup } from '../../data/site';
+
+// One page per category group, so each group can be found and linked to on its own.
+export function getStaticPaths() {
+  return site.categoryGroups.map((group) => ({ params: { group: group.slug }, props: { group } }));
+}
+
+interface Props {
+  group: CategoryGroup;
+}
+
+const { group } = Astro.props;
+const count = group.categories.length;
+const others = site.categoryGroups.filter((other) => other.slug !== group.slug);
+const pageUrl = new URL(`/categories/${group.slug}/`, site.url).href;
+
+// Name as many categories as fit in a search-result description.
+const lead = `${group.title} categories of the ${site.edition}: `;
+const tail = `. ${site.feeDisplay} per category.`;
+const names: string[] = [];
+for (const category of group.categories) {
+  if ([...names, category.name].join(', ').length + lead.length + tail.length > 155) break;
+  names.push(category.name);
+}
+const description = `${lead}${names.join(', ')}${names.length < count ? ' and more' : ''}${tail}`;
+
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${site.edition}: ${group.title} categories`,
+  numberOfItems: count,
+  itemListElement: group.categories.map((category, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: category.name,
+  })),
+};
+const crumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', site.url).href },
+    { '@type': 'ListItem', position: 2, name: 'Categories', item: new URL('/categories/', site.url).href },
+    { '@type': 'ListItem', position: 3, name: group.title, item: pageUrl },
+  ],
+};
+---
+
+<Base title={group.searchTitle} description={description} schema={[listSchema, crumbSchema]}>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/categories/">Categories</a></li>
+          <li aria-current="page">{group.title}</li>
+        </ol>
+      </nav>
+      <h1>{group.heading}</h1>
+      <p>
+        {group.blurb} The {site.edition} has {count} {count === 1 ? 'category' : 'categories'} in
+        this group. A book may be entered in more than one; the {site.feeDisplay} fee is charged
+        separately for each.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="cat-grid">
+        {group.categories.map((category) => <CategoryCard category={category} headingLevel="h2" />)}
+      </ul>
+      <p class="note center" style="margin-top: 2.5rem;">
+        Not sure where your book belongs? <a href="/contact/">Ask the awards office</a> before you
+        enter.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-parchment">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">More categories</p>
+        <h2>Other category groups</h2>
+        <p>
+          See <a href="/categories/">all {site.categories.length} book award categories</a> on one
+          page, or choose a group.
+        </p>
+      </div>
+      <div class="toc">
+        {
+          others.map((other) => (
+            <a class="toc-row" href={`/categories/${other.slug}/`}>
+              <span class="toc-title">{other.title}</span>
+              <span class="toc-count" aria-hidden="true">{String(other.categories.length).padStart(2, '0')}</span>
+              <span class="toc-sample">
+                <span class="visually-hidden">{other.categories.length} categories: </span>
+                {other.categories.slice(0, 4).map((category) => category.name).join(' · ')}
+                {other.categories.length > 4 ? ' · and more' : ''}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-navy on-dark cta-band">
+    <div class="wrap">
+      <h2>Ready to enter?</h2>
+      <p>
+        Submissions close {site.deadlineDisplay}. Read the guidelines, then complete the
+        submission form.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/submit/">Submit your book</a>
+        <a class="btn btn-outline" href="/guidelines/">Read the guidelines</a>
+      </div>
+    </div>
+  </section>
+</Base>

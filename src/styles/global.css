@@ -2470,3 +2470,42 @@ main > * + * {
   border-top: var(--line);
   font-weight: 600;
 }
+
+/* ---------- category group pages ---------- */
+
+.crumbs {
+  margin-bottom: 1.1rem;
+  font-family: var(--sans);
+  font-stretch: 125%;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 0.6rem;
+  opacity: 0.5;
+}
+
+.cat-group-head h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cat-group-head h2 a:hover,
+.cat-group-head h2 a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
