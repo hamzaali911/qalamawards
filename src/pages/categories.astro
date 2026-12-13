@@ -4,16 +4,27 @@ import CategoryCard from '../components/CategoryCard.astro';
 import { site } from '../data/site';
 
 const groupNames = site.categoryGroups.map((group) => group.title).join(', ');
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${site.edition} categories`,
+  numberOfItems: site.categories.length,
+  itemListElement: site.categories.map((category, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: category.name,
+  })),
+};
 ---
 
-<Base title="Categories" description={`The ${site.categories.length} categories of ${site.edition}, in ${site.categoryGroups.length} groups: ${groupNames}.`}>
+<Base title={`${site.categories.length} book award categories`} description={`The ${site.categories.length} book award categories of ${site.edition}: ${groupNames}.`} schema={[listSchema]}>
   <section class="page-head">
     <div class="wrap">
       <p class="kicker">Categories</p>
       <h1>{site.categories.length} categories</h1>
       <p>
-        A book may be entered in more than one category. The {site.feeDisplay} fee is charged
-        separately for each.
+        {site.edition} has {site.categories.length} book award categories. A book may be entered
+        in more than one. The {site.feeDisplay} fee is charged separately for each.
       </p>
     </div>
   </section>

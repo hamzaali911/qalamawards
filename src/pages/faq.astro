@@ -15,8 +15,7 @@ const schema = {
 };
 ---
 
-<Base title="FAQ" description={`Answers to common questions about ${site.edition}: eligibility, categories, the ${site.feeDisplay} entry fee, payment, and where to send your book.`}>
-  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+<Base title="Book award FAQ: eligibility, fees, delivery" description={`Answers to common questions about ${site.edition}: eligibility, categories, the ${site.feeDisplay} entry fee, payment, and where to send your book.`} schema={[schema]}>
 
   <section class="page-head">
     <div class="wrap">

@@ -1469,6 +1469,7 @@ main > * + * {
   background: var(--white);
 }
 
+.card h2,
 .card h3,
 .info-card h3 {
   margin-top: 0.9rem;
@@ -1766,7 +1767,7 @@ main > * + * {
   margin-bottom: 1rem;
 }
 
-.cat-option-group h3 {
+.cat-option-group h2 {
   display: inline-block;
   margin-bottom: 0.75rem;
   padding: 0.4em 0.75em 0.35em;

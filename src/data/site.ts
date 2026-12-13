@@ -19,6 +19,12 @@ export interface Office {
   phone: string;
   /** Postal address lines for book deliveries. */
   address: string[];
+  /** The same address in parts, for machine-readable markup. */
+  street: string;
+  locality: string;
+  postalCode?: string;
+  /** ISO 3166-1 alpha-2. */
+  countryCode: string;
 }
 
 export interface Pillar {
@@ -50,10 +56,16 @@ export const site = {
   year: 2026,
   tagline: 'For books worth the ink',
   url: 'https://qalamawards.org',
+  /** Home page <title>. Says what the award is, for search results. */
+  homeTitle: 'Qalam Award 2026 · Indie and self-published book award',
+  /** Default meta description. Kept under about 155 characters so search results show it whole. */
   description:
-    `Qalam Award 2026 is open to independent publishers, self-published authors, small presses, and university presses worldwide. ${categories.length} categories, one $1,000 prize. Submissions close 25 December 2026; results announced 5 February 2027.`,
+    `A book award for independent publishers, self-published authors, small presses and university presses. ${categories.length} categories, $1,000 prize. Closes 25 December 2026.`,
+  /** Home page hero. Kept to the length of the original line so the buttons stay in view. */
+  heroLede:
+    'A book award open to independent publishers, self-published authors, small presses, and university presses worldwide, celebrating the creativity, diversity, and quality shaping today’s publishing landscape.',
   intro:
-    'Open to independent publishers, self-published authors, small presses, and university presses worldwide, the award celebrates the creativity, diversity, and quality shaping today’s publishing landscape.',
+    'Qalam Award 2026 is a book award open to independent publishers, self-published authors, small presses, and university presses worldwide. It celebrates the creativity, diversity, and quality shaping today’s publishing landscape.',
 
   /** Fee per category, as supplied. */
   fee: 89.99,
@@ -148,12 +160,19 @@ export const site = {
         'Moulana Shoukat Ali Road',
         'Lahore, Pakistan',
       ],
+      street: 'Office 1, First Floor, 921-C Faisal Town, Moulana Shoukat Ali Road',
+      locality: 'Lahore',
+      countryCode: 'PK',
     },
     {
       region: 'United Kingdom',
       contact: 'Mr Ali Isaac',
       phone: '+44 7405 425325',
       address: ['1 Felicia Way', 'Grays', 'RM16 4JE', 'Essex, United Kingdom'],
+      street: '1 Felicia Way',
+      locality: 'Grays',
+      postalCode: 'RM16 4JE',
+      countryCode: 'GB',
     },
   ] satisfies Office[],
 

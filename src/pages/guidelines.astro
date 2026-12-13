@@ -7,12 +7,12 @@ import { site } from '../data/site';
 const paymentFaqs = site.faqGroups.find((group) => group.slug === 'payment-and-delivery')?.items ?? [];
 ---
 
-<Base title="Guidelines" description={`Eligibility, fees, and how to enter ${site.edition}. ${site.feeDisplay} per category; submissions close ${site.deadlineDisplay}.`}>
+<Base title="Entry guidelines, eligibility and fees" description={`Who can enter ${site.edition}, what it costs and how to enter your book. ${site.feeDisplay} per category; submissions close ${site.deadlineDisplay}.`}>
   <section class="page-head">
     <div class="wrap">
       <p class="kicker">Guidelines</p>
       <h1>Eligibility, fees, and how to enter</h1>
-      <p>Submissions close {site.deadlineDisplay}. <Deadline /></p>
+      <p>How to enter your book for {site.edition}. Submissions close {site.deadlineDisplay}. <Deadline /></p>
     </div>
   </section>
 

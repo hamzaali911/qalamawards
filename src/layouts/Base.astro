@@ -8,26 +8,53 @@ import Footer from '../components/Footer.astro';
 import StickyCta from '../components/StickyCta.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { site } from '../data/site';
-import sealNavy from '../../brand/logo/qalam-awards-seal-navy.svg';
+import frauncesFont from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
+import archivoFont from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Keep the page out of search results (error and office-only pages). */
+  noindex?: boolean;
+  /** Extra schema.org objects for this page. Only describe what the page visibly says. */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} · ${site.name}` : `${site.edition} · ${site.tagline}`;
+const { title, description = site.description, noindex = false, schema = [] } = Astro.props;
+const isHome = Astro.url.pathname === '/';
+const pageTitle = title ? `${title} · ${site.name}` : site.homeTitle;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
+const ogImageAlt = `${site.edition}: ${site.tagline}`;
+const orgId = `${site.url}/#organization`;
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': orgId,
   name: site.name,
   url: site.url,
-  logo: ogImage,
+  logo: new URL('/favicon.svg', site.url).href,
+  image: ogImage,
+  description: `${site.name} is a book award open to independent publishers, self-published authors, small presses, and university presses worldwide.`,
   email: site.email,
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'Enquiries and submissions',
+    email: site.email,
+  },
   sameAs: site.social.map((channel) => channel.url),
 };
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.name,
+  alternateName: site.edition,
+  url: site.url,
+  publisher: { '@id': orgId },
+  inLanguage: 'en',
+};
+const schemas = [orgSchema, ...(isHome ? [siteSchema] : []), ...schema];
 const showStickyCta = !Astro.url.pathname.startsWith('/submit');
 const pixelId = site.metaPixelId;
 // The Meta Pixel is only loaded once the visitor has accepted cookies. The choice is kept in
@@ -49,17 +76,26 @@ if(get()==='granted')load();})(window,document);`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href={sealNavy.src} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href={frauncesFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={archivoFont} crossorigin />
     <meta name="theme-color" content="#f4efe3" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(orgSchema)} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {schemas.map((item) => <script type="application/ld+json" is:inline set:html={JSON.stringify(item)} />)}
     <slot name="head" />
     {pixelId && <script is:inline set:html={consentCode} />}
   </head>

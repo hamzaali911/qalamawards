@@ -1,4 +1,6 @@
+# Search engines and AI assistants may read every public page.
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://qalamawards.org/sitemap-index.xml

@@ -4,7 +4,7 @@ import Deadline from '../components/Deadline.astro';
 import { site } from '../data/site';
 ---
 
-<Base title="Submit your book" description={`Enter ${site.edition}. ${site.feeDisplay} per category; submissions close ${site.deadlineDisplay}.`}>
+<Base title={`Submit your book to ${site.edition}`} description={`Enter your book for ${site.edition}, a book award for independent and self-published books. ${site.feeDisplay} per category; submissions close ${site.deadlineDisplay}.`}>
   <header class="page-head">
     <div class="wrap">
       <p class="kicker">Submission</p>
@@ -37,7 +37,7 @@ import { site } from '../data/site';
               {
                 site.categoryGroups.map((group) => (
                   <div class="cat-option-group" role="group" aria-labelledby={`cg-${group.slug}`}>
-                    <h3 id={`cg-${group.slug}`}>{group.title}</h3>
+                    <h2 id={`cg-${group.slug}`}>{group.title}</h2>
                     <div class="cat-options">
                       {group.categories.map((category) => (
                         <label class="cat-option">

@@ -2,9 +2,30 @@
 import Base from '../layouts/Base.astro';
 import Social from '../components/Social.astro';
 import { site } from '../data/site';
+
+// The offices as they appear on this page, in machine-readable form.
+const officeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  url: site.url,
+  location: site.offices.map((office) => ({
+    '@type': 'Place',
+    name: `${site.name}, ${office.region} office`,
+    telephone: office.phone,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: office.street,
+      addressLocality: office.locality,
+      ...(office.postalCode ? { postalCode: office.postalCode } : {}),
+      addressCountry: office.countryCode,
+    },
+  })),
+};
 ---
 
-<Base title="Contact" description={`Contact the ${site.name} office by email or WhatsApp, and find the regional offices that receive books.`}>
+<Base title="Contact the awards office" description={`Contact the ${site.name} office by email or WhatsApp, and find the offices in Lahore and Grays (UK) that receive books.`} schema={[officeSchema]}>
   <header class="page-head">
     <div class="wrap">
       <p class="kicker">Contact</p>
@@ -18,12 +39,12 @@ import { site } from '../data/site';
       <div class="card-grid">
         <div class="card">
           <p class="kicker">Enquiries and submissions</p>
-          <h3>Email</h3>
+          <h2>Email</h2>
           <p class="card-line"><a href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
         <div class="card">
           <p class="kicker">Message us</p>
-          <h3>WhatsApp</h3>
+          <h2>WhatsApp</h2>
           <p class="card-line"><a href={site.whatsapp.link} rel="noopener">{site.whatsapp.display}</a></p>
         </div>
       </div>
