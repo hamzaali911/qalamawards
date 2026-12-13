@@ -56,6 +56,12 @@ export const site = {
   year: 2026,
   tagline: 'For books worth the ink',
   url: 'https://qalamawards.org',
+  /**
+   * Google Search Console ownership token, rendered as a meta tag on every page.
+   * Keep it: Google re-checks it, and removing it un-verifies the site.
+   */
+  googleSiteVerification: 'H9cOZFrn3sD7sFEGEB8P8XlItKcOR_7muRqt_Z1EWyk',
+
   /** Home page <title>. Says what the award is, for search results. */
   homeTitle: 'Qalam Award 2026 · Indie and self-published book award',
   /** Default meta description. Kept under about 155 characters so search results show it whole. */
