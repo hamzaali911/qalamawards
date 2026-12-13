@@ -98,6 +98,9 @@ export const site = {
    */
   formEndpoint: '',
 
+  /** Meta (Facebook) Pixel ID for the "Qalam Awards Website" pixel. Leave empty to switch tracking off. */
+  metaPixelId: '1477991112070081',
+
   seals: {
     gold: sealGoldUrl,
     navy: sealNavyUrl,

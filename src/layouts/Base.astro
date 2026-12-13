@@ -28,6 +28,9 @@ const orgSchema = {
   sameAs: site.social.map((channel) => channel.url),
 };
 const showStickyCta = !Astro.url.pathname.startsWith('/submit');
+const pixelId = site.metaPixelId;
+// Meta's standard base code. It defines window.fbq before any page script runs.
+const pixelCode = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');`;
 ---
 
 <!doctype html>
@@ -49,8 +52,16 @@ const showStickyCta = !Astro.url.pathname.startsWith('/submit');
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(orgSchema)} />
     <slot name="head" />
+    {pixelId && <script is:inline set:html={pixelCode} />}
   </head>
   <body>
+    {
+      pixelId && (
+        <noscript>
+          <img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`} />
+        </noscript>
+      )
+    }
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main">
