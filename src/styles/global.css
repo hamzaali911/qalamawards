@@ -1648,7 +1648,7 @@ main > * + * {
 
 @media (max-width: 60rem) {
   .entry-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2224,6 +2224,37 @@ main > * + * {
 .not-found p {
   margin-top: 1.25rem;
   font-size: 1.25rem;
+}
+
+/* ---------- postage note on the submission form ---------- */
+
+.form-note {
+  margin-bottom: 1.75rem;
+  padding: 0.9rem 1.1rem;
+  border: var(--line);
+  border-left-width: 10px;
+  border-left-color: var(--red);
+  background: var(--white);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.confirm-steps p,
+#confirm-address {
+  overflow-wrap: anywhere;
+}
+
+.confirm-steps p + p {
+  margin-top: 0.6rem;
+}
+
+#confirm-address {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem 2rem;
+  margin-top: 0.75rem;
+  font-style: normal;
+  color: var(--slate);
 }
 
 /* ---------- sponsored entry code ---------- */

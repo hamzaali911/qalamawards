@@ -96,10 +96,10 @@ const paymentFaqs = site.faqGroups.find((group) => group.slug === 'payment-and-d
           </p>
         </li>
         <li>
-          <h3>Send your books</h3>
+          <h3>Send your book</h3>
           <p>
-            Deliver copies of the book to the office for your region, marked with the same reference.
-            Addresses are listed below.
+            Send 1 physical copy of the book to the office nearest you, marked with the same
+            reference. You cover the cost of sending it. Addresses are listed below.
           </p>
         </li>
       </ol>
@@ -139,8 +139,8 @@ const paymentFaqs = site.faqGroups.find((group) => group.slug === 'payment-and-d
     <div class="wrap">
       <div class="section-head center">
         <p class="kicker">Delivery</p>
-        <h2>Where to send your books</h2>
-        <p>Mark every parcel with your submission reference.</p>
+        <h2>Where to send your book</h2>
+        <p>{site.deliveryNote}</p>
       </div>
       <div class="info-grid">
         {

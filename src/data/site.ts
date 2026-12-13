@@ -8,6 +8,10 @@ export type { Category, CategoryGroup } from './categories';
 const groupTitles = categoryGroups.map((group) => group.title);
 const groupList = `${groupTitles.slice(0, -1).join(', ')}, and ${groupTitles[groupTitles.length - 1]}`;
 
+/** Who pays for postage and how many copies to send, as worded by the organiser. */
+const deliveryNote =
+  'Entrants cover the cost of sending their book. Please send 1 physical copy, marked with your submission reference, to the address nearest you: Lahore (Pakistan) or Grays (UK).';
+
 export interface Office {
   region: string;
   /** Contact person for deliveries. */
@@ -97,6 +101,12 @@ export const site = {
    * Leave empty to have the form prepare an email to the submissions address instead.
    */
   formEndpoint: '',
+
+  /** Shown wherever the site says where to send the book. */
+  deliveryNote,
+
+  /** Shown to sponsored entrants: the code waives the fee, not the postage. */
+  sponsoredPostageNote: 'A sponsored entry waives the entry fee only. The cost of sending your book is still yours.',
 
   /** Shown beside the sponsored-entry code field on the submission form. */
   sponsoredNote: 'Sponsored entries are by invitation only. If you have been given a code, enter it here.',
@@ -239,8 +249,8 @@ export const site = {
         text: 'The submission form asks for an ISBN, so the award is for published books.',
       },
       {
-        title: 'You cannot send copies of the book',
-        text: 'An entry is completed by delivering copies to one of the regional offices.',
+        title: 'You cannot send a copy of the book',
+        text: 'An entry is completed by sending one physical copy to one of the regional offices, at your own cost.',
       },
       {
         title: 'You cannot enter by 25 December 2026',
@@ -250,8 +260,8 @@ export const site = {
   } satisfies { yes: FitItem[]; no: FitItem[] },
 
   /**
-   * FAQ built from the supplied facts. Questions on judging, refunds and number
-   * of copies are left out until the organiser supplies answers.
+   * FAQ built from the supplied facts. Questions on judging and refunds are left
+   * out until the organiser supplies answers.
    */
   faqGroups: [
     {
@@ -338,11 +348,11 @@ export const site = {
         },
         {
           q: 'What is a submission reference?',
-          a: 'When you complete the form you are given a reference that begins with QA26. Quote it with your payment and mark it on your parcel, so that the fee and the books can be matched to your entry.',
+          a: 'When you complete the form you are given a reference that begins with QA26. Quote it with your payment and mark it on your parcel, so that the fee and the book can be matched to your entry.',
         },
         {
           q: 'What happens after I complete the form?',
-          a: 'The form shows your submission reference and your total fee, and prepares an email with your entry to submissions@qalamawards.org. After sending it, pay the fee by bank transfer and deliver your books.',
+          a: 'The form shows your submission reference and your total fee, and prepares an email with your entry to submissions@qalamawards.org. After sending it, pay the fee by bank transfer and send one copy of your book.',
         },
       ],
     },
@@ -355,12 +365,17 @@ export const site = {
           a: 'By bank transfer. Quote your submission reference with the payment. Account details for Pakistan and the United Kingdom are on the guidelines page.',
         },
         {
-          q: 'Where do I send my books?',
+          q: 'Where do I send my book?',
           a: 'To one of the regional offices: Lahore in Pakistan, or Grays, Essex in the United Kingdom. The full addresses are on the guidelines and contact pages.',
         },
         {
+          q: 'How many copies do I send, and who pays for postage?',
+          a: deliveryNote,
+          featured: true,
+        },
+        {
           q: 'Which office should I use if I live in another country?',
-          a: 'Ask the awards office before you post. Write to submissions@qalamawards.org or message us on WhatsApp and we will tell you which office to use.',
+          a: 'The one nearest you. If you are not sure, write to submissions@qalamawards.org or message us on WhatsApp before you post and we will tell you which office to use.',
         },
       ],
     },

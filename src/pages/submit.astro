@@ -135,11 +135,13 @@ import { site } from '../data/site';
                 </div>
                 <p class="code-status" id="sponsored-status" role="status"></p>
                 <p class="hint" id="sponsored-terms">
-                  A code makes one category free and can be used once. Using it records the code,
-                  your email address and the ISBN with the awards office.
+                  A code makes one category free and can be used once. {site.sponsoredPostageNote}
+                  Using a code records it, your email address and the ISBN with the awards office.
                 </p>
               </div>
             </fieldset>
+
+            <p class="form-note"><strong>Sending your book.</strong> {site.deliveryNote}</p>
 
             <div class="hero-actions" style="justify-content: flex-start; margin-top: 0;">
               <button type="submit" class="btn btn-navy" id="entry-submit">Prepare my entry</button>
@@ -198,9 +200,11 @@ import { site } from '../data/site';
                 </div>
               </li>
               <li>
-                <h3>Deliver your books</h3>
+                <h3>Send your book</h3>
+                <p>{site.deliveryNote}</p>
+                <p id="confirm-sponsored-postage" hidden><strong>{site.sponsoredPostageNote}</strong></p>
                 <p id="confirm-delivery"></p>
-                <address id="confirm-address" style="margin-top: 0.75rem; font-style: normal; color: var(--slate);"></address>
+                <address id="confirm-address"></address>
               </li>
             </ol>
             <div class="confirm-actions">
@@ -358,19 +362,23 @@ import { site } from '../data/site';
     };
 
     const showDelivery = (country: string) => {
-      const offices: Array<{ region: string; contact: string; phone: string; address: string[] }> =
-        JSON.parse(form.dataset.offices ?? '[]');
+      type OfficeInfo = { region: string; contact: string; phone: string; address: string[] };
+      const offices: OfficeInfo[] = JSON.parse(form.dataset.offices ?? '[]');
+      const block = (office: OfficeInfo) => {
+        const lines = [office.contact, ...office.address, office.phone];
+        const div = document.createElement('div');
+        div.append(...lines.flatMap((line, index) => (index === 0 ? [line] : [document.createElement('br'), line])));
+        return div;
+      };
       const region = regionFor(country);
       const office = offices.find((item) => item.region === region);
       if (office) {
-        confirmDelivery.textContent = `Deliver copies of the book to the ${office.region} office:`;
-        const who = [office.contact, ...office.address, office.phone];
-        confirmAddress.replaceChildren(
-          ...who.flatMap((line, index) => (index === 0 ? [line] : [document.createElement('br'), line])),
-        );
+        confirmDelivery.textContent = `Your nearest office is the ${office.region} office:`;
+        confirmAddress.replaceChildren(block(office));
       } else {
-        confirmDelivery.textContent = `Email ${submissionsEmail} to confirm the right delivery address for your country.`;
-        confirmAddress.replaceChildren();
+        // Entrants elsewhere choose for themselves, so show both offices.
+        confirmDelivery.textContent = `Choose whichever office is nearest you. If you are not sure, email ${submissionsEmail} before you post.`;
+        confirmAddress.replaceChildren(...offices.map(block));
       }
     };
 
@@ -506,6 +514,7 @@ import { site } from '../data/site';
       confirmMailto.href = mailto;
       confirmFee.textContent = money(payable);
       confirmSponsored.hidden = !sponsoredCode;
+      document.getElementById('confirm-sponsored-postage')!.hidden = !sponsoredCode;
       confirmPay.hidden = payable === 0;
       confirmPayNone.hidden = payable > 0;
       confirmStatus.textContent =
